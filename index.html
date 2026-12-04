@@ -131,7 +131,7 @@ async function send() {
 
   } catch (error) {
     console.error(error);
-    b.textContent = "Maazrat, AI connect nahi ho saka. Dobara try karein.";
+    b.textContent = "ERROR: " + error.message;
   } finally {
     btn.disabled = false;
     input.focus();
