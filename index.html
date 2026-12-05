@@ -1,11 +1,402 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HASSAN AI | Cyber Intelligence</title>
+
+<style>
+:root {
+ --bg:#03030b;
+ --panel:#0b0b19;
+ --blue:#00eaff;
+ --purple:#a000ff;
+ --pink:#ff00c8;
+ --text:#fff;
+ --muted:#aaa9c5;
+ --border:#34235d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:-50%;
+ z-index:0;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 20%,#7b00ff88,transparent 30%),
+ radial-gradient(ellipse at 80% 30%,#00d9ff66,transparent 30%),
+ radial-gradient(ellipse at 50% 85%,#ff00c855,transparent 35%),
+ radial-gradient(ellipse at 10% 80%,#004cff66,transparent 30%);
+ filter:blur(55px);
+ animation:energyMove 10s ease-in-out infinite alternate;
+}
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:1;
+ pointer-events:none;
+ background:
+ linear-gradient(#00dfff0d 1px,transparent 1px),
+ linear-gradient(90deg,#00dfff0d 1px,transparent 1px);
+ background-size:45px 45px;
+ animation:gridMove 12s linear infinite;
+}
+@keyframes energyMove{
+ 0%{transform:translate(-5%,-3%) rotate(0) scale(1);filter:hue-rotate(0) blur(50px)}
+ 50%{transform:translate(4%,5%) rotate(8deg) scale(1.12);filter:hue-rotate(45deg) blur(60px)}
+ 100%{transform:translate(-2%,3%) rotate(-8deg) scale(1.2);filter:hue-rotate(90deg) blur(45px)}
+}
+@keyframes gridMove{
+ from{background-position:0 0}
+ to{background-position:45px 45px}
+}
+@keyframes pulse{
+ from{text-shadow:0 0 8px var(--blue),0 0 18px var(--purple)}
+ to{text-shadow:0 0 20px var(--blue),0 0 40px var(--pink),0 0 65px var(--purple)}
+}
+@keyframes borderGlow{
+ 0%,100%{border-color:#00dfff}
+ 50%{border-color:#c000ff}
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-9px)}
+}
+.app{
+ position:relative;
+ z-index:2;
+ display:flex;
+ min-height:100vh;
+}
+.sidebar{
+ width:245px;
+ flex-shrink:0;
+ background:#080817eF;
+ backdrop-filter:blur(20px);
+ border-right:1px solid var(--border);
+ padding:18px 13px;
+ display:flex;
+ flex-direction:column;
+}
+.logo{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:2px;
+ padding:12px 8px 25px;
+ animation:pulse 2s infinite alternate;
+}
+.logo span{color:var(--blue)}
+.nav-label{
+ font-size:11px;
+ color:#777795;
+ letter-spacing:2px;
+ margin:15px 10px 8px;
+}
+.nav button{
+ display:flex;
+ gap:12px;
+ align-items:center;
+ width:100%;
+ padding:13px 12px;
+ margin:4px 0;
+ background:transparent;
+ color:#bbb9d5;
+ border:1px solid transparent;
+ border-radius:10px;
+ text-align:left;
+ transition:.25s;
+}
+.nav button:hover,.nav button.active{
+ background:linear-gradient(100deg,#102c4d,#32104b);
+ border-color:var(--blue);
+ color:white;
+ box-shadow:0 0 15px #00dfff33,0 0 25px #a000ff22;
+}
+.side-bottom{
+ margin-top:auto;
+ color:#85839f;
+ font-size:12px;
+ line-height:1.7;
+}
+.main{flex:1;min-width:0}
+.topbar{
+ height:66px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 22px;
+ background:#080817dd;
+ backdrop-filter:blur(15px);
+}
+.top-title{font-weight:bold;letter-spacing:2px}
+.online{font-size:12px;color:#00ffb7}
+.online:before{content:"● "}
+.menu-btn{
+ display:none;
+ background:#19182d;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:8px 12px;
+}
+.content{
+ padding:24px;
+ max-width:1250px;
+ margin:auto;
+}
+.page{display:none}
+.page.active{display:block;animation:appear .35s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h1{font-size:29px;margin:0 0 9px}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:23px}
+.gradient{
+ background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+}
+.card{
+ background:linear-gradient(145deg,#141429dd,#0e1020ee);
+ backdrop-filter:blur(15px);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:18px;
+ box-shadow:0 0 18px #5425aa18;
+ transition:.3s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--blue);
+ box-shadow:0 0 22px #00dfff44,0 0 35px #9b4dff33;
+}
+.stat-icon{font-size:25px}
+.stat-value{font-size:25px;font-weight:bold;margin:13px 0 5px}
+.muted{color:var(--muted);font-size:13px}
+.section-title{font-size:17px;margin:27px 0 14px}
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
+}
+.quick{
+ color:white;
+ text-align:left;
+ background:#111326dd;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:17px;
+ transition:.3s;
+}
+.quick:hover{
+ transform:translateY(-5px);
+ border-color:var(--blue);
+ box-shadow:0 0 20px #00dfff33;
+}
+.quick b{display:block;margin:9px 0}
+.hero{
+ border:1px solid #5841a0;
+ border-radius:18px;
+ padding:28px;
+ background:linear-gradient(110deg,#111c36ee,#24113cee);
+ box-shadow:0 0 30px #673cff33;
+ margin-bottom:20px;
+ animation:borderGlow 4s infinite;
+}
+.hero h2{font-size:27px;margin:0 0 10px}
+.hero p{color:#ccc}
+.primary,.secondary,.danger{
+ border:0;
+ border-radius:10px;
+ padding:12px 16px;
+ color:white;
+ background:linear-gradient(100deg,#087ea7,#7137bb);
+ font-weight:bold;
+ transition:.2s;
+}
+.primary:hover{
+ transform:scale(1.04);
+ box-shadow:0 0 20px #00dfff88;
+}
+.secondary{background:#20203a;border:1px solid var(--border)}
+.danger{background:#63283f}
+.chat-layout{
+ display:flex;
+ flex-direction:column;
+ height:calc(100vh - 145px);
+ min-height:420px;
+}
+.chat-messages{
+ flex:1;
+ overflow:auto;
+ padding:8px 3px;
+}
+.message{
+ padding:14px 16px;
+ margin:12px 0;
+ max-width:88%;
+ border-radius:14px;
+ line-height:1.6;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.user{
+ margin-left:auto;
+ background:#192d55;
+ border:1px solid #287bd1;
+ box-shadow:0 0 15px #287bd144;
+}
+.bot{
+ background:#15152a;
+ border:1px solid #7542a5;
+ box-shadow:0 0 18px #984cff33;
+}
+.composer{
+ display:flex;
+ gap:8px;
+ padding:11px;
+ background:#101020ee;
+ border:1px solid var(--border);
+ border-radius:15px;
+}
+.composer input{
+ flex:1;
+ min-width:0;
+ background:#0b0c1c;
+ color:white;
+ border:1px solid #39375e;
+ border-radius:10px;
+ padding:13px;
+ outline:none;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 12px #00dfff33;
+}
+.icon-btn{
+ width:45px;
+ min-width:45px;
+ border:1px solid #087fa5;
+ border-radius:10px;
+ color:white;
+ background:#14213b;
+ font-size:18px;
+}
+.icon-btn:hover{box-shadow:0 0 18px var(--blue)}
+.voice-btn{
+ margin:9px 8px 0 0;
+ padding:7px 12px;
+ border:1px solid var(--blue);
+ border-radius:20px;
+ color:var(--blue);
+ background:#071322;
+}
+.tool-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+}
+.tool-card{
+ background:#121226ee;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:18px;
+ transition:.3s;
+}
+.tool-card:hover{
+ transform:translateY(-5px);
+ border-color:var(--pink);
+ box-shadow:0 0 20px #a000ff44;
+}
+.tool-card h3{margin:8px 0}
+.field{
+ display:block;
+ width:100%;
+ background:#0b0c1c;
+ color:white;
+ border:1px solid #39375e;
+ border-radius:10px;
+ padding:12px;
+ margin:8px 0 16px;
+}
+textarea.field{min-height:120px;resize:vertical}
+.voice-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.history-item{
+ padding:14px;
+ margin:9px 0;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:#111326;
+ cursor:pointer;
+ overflow-wrap:anywhere;
+}
+.history-item:hover{border-color:var(--blue)}
+.welcome{
+ text-align:center;
+ margin:auto;
+ padding:25px;
+ animation:float 4s ease-in-out infinite;
+}
+.welcome h2{font-size:34px}
+.small-note{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.5;
+}
+footer.note{
+ padding:14px;
+ text-align:center;
+ color:#777;
+ font-size:11px;
+}
+@media(max-width:850px){
  .grid{grid-template-columns:repeat(2,1fr)}
- .quick-grid,.tool-grid{grid-template-columns:1fr}
+ .tool-grid,.quick-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .sidebar{
+  position:fixed;
+  z-index:10;
+  top:0;
+  bottom:0;
+  left:-260px;
+  transition:.25s;
+  box-shadow:10px 0 35px #0008;
+ }
+ .sidebar.open{left:0}
+ .menu-btn{display:block}
+ .content{padding:17px 13px}
+ .topbar{padding:0 13px}
+ .grid{gap:9px}
+ .card{padding:13px}
+ .tool-grid,.quick-grid{grid-template-columns:1fr 1fr}
  .message{max-width:95%}
+ .chat-layout{height:calc(100vh - 130px)}
+ h1{font-size:25px}
  .welcome h2{font-size:27px}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
 
@@ -21,140 +412,140 @@
   <div class="nav-label">PREFERENCES</div>
   <button onclick="showPage('settings',this)">⚙️ Settings</button>
  </nav>
- <div class="side-bottom small-note">HASSAN AI v2.0<br>Powered by Gemini</div>
+ <div class="side-bottom">
+  HASSAN AI v3.0<br>CYBER INTELLIGENCE ⚡
+ </div>
 </aside>
 
 <main class="main">
- <header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px">
-   <button class="menu-btn" onclick="toggleMenu()">☰</button>
-   <div class="top-title" id="topTitle">DASHBOARD</div>
-  </div>
-  <div class="online">SYSTEM ONLINE</div>
- </header>
-
- <div class="content">
-
- <section class="page active" id="dashboard">
-  <div class="hero">
-   <h2 class="gradient">WELCOME TO HASSAN AI ⚡</h2>
-   <p>Your personal AI assistant. Think beyond limits.</p>
-   <button class="primary" onclick="showPage('chat')">Start Chat →</button>
-  </div>
-  <h1>Dashboard</h1>
-  <p class="subtitle">Your AI control center</p>
-  <div class="grid">
-   <div class="card"><div class="stat-icon">💬</div><div class="stat-value" id="chatCount">0</div><div class="muted">Messages sent</div></div>
-   <div class="card"><div class="stat-icon">🧰</div><div class="stat-value">6+</div><div class="muted">AI tools</div></div>
-   <div class="card"><div class="stat-icon">🎙️</div><div class="stat-value">Voice</div><div class="muted">Voice assistant</div></div>
-   <div class="card"><div class="stat-icon">🟢</div><div class="stat-value">Online</div><div class="muted">Website status</div></div>
-  </div>
-  <h3 class="section-title">Quick Access</h3>
-  <div class="quick-grid">
-   <button class="quick" onclick="showPage('chat')">💬<b>AI Chat</b><span class="muted">Ask anything</span></button>
-   <button class="quick" onclick="showPage('tools')">🧠<b>AI Tools</b><span class="muted">Write, code, translate</span></button>
-   <button class="quick" onclick="showPage('voice')">🎤<b>Voice Studio</b><span class="muted">Talk to your AI</span></button>
-  </div>
- </section>
-
- <section class="page" id="chat">
-  <h1 class="gradient">AI Chat</h1>
-  <p class="subtitle">Talk with your intelligent assistant</p>
-  <div class="chat-layout">
-   <div class="chat-messages" id="messages">
-    <div class="welcome" id="welcome">
-     <h2 class="gradient">HELLO, HUMAN! 👋</h2>
-     <p class="muted">I am HASSAN AI. How can I help you today?</p>
-    </div>
-   </div>
-   <div class="composer">
-    <button class="icon-btn" onclick="startVoice()" title="Speak">🎤</button>
-    <input id="question" placeholder="Ask Hassan AI anything..." onkeydown="if(event.key==='Enter')send()">
-    <button class="icon-btn" id="sendBtn" onclick="send()">➤</button>
-   </div>
-   <p class="small-note">AI can make mistakes. Check important information.</p>
-  </div>
- </section>
-
- <section class="page" id="tools">
-  <h1 class="gradient">AI Tools</h1>
-  <p class="subtitle">Choose a tool and let AI do the work</p>
-  <div class="tool-grid">
-   <div class="tool-card"><div>✍️</div><h3>AI Writer</h3><p class="muted">Write emails, posts and essays.</p><button class="primary" onclick="useTool('Write something for me: ')">Open Tool</button></div>
-   <div class="tool-card"><div>💻</div><h3>Code Assistant</h3><p class="muted">Generate and explain code.</p><button class="primary" onclick="useTool('Help me write code for: ')">Open Tool</button></div>
-   <div class="tool-card"><div>🌍</div><h3>Translator</h3><p class="muted">Translate between languages.</p><button class="primary" onclick="useTool('Translate this into English: ')">Open Tool</button></div>
-   <div class="tool-card"><div>📝</div><h3>Summarizer</h3><p class="muted">Summarize long text.</p><button class="primary" onclick="useTool('Summarize this text: ')">Open Tool</button></div>
-   <div class="tool-card"><div>💡</div><h3>Idea Generator</h3><p class="muted">Discover creative ideas.</p><button class="primary" onclick="useTool('Give me creative ideas about: ')">Open Tool</button></div>
-   <div class="tool-card"><div>📚</div><h3>Study Assistant</h3><p class="muted">Explain topics and concepts.</p><button class="primary" onclick="useTool('Explain this topic simply: ')">Open Tool</button></div>
-  </div>
-  <p class="small-note">These tools use your connected Gemini chat function. Image generation requires a separate image-generation service.</p>
- </section>
-
- <section class="page" id="voice">
-  <h1 class="gradient">Voice Studio 🎙️</h1>
-  <p class="subtitle">Customize how HASSAN AI speaks</p>
-  <div class="card">
-   <h3>🎤 Voice Input</h3>
-   <p class="muted">Speak your question instead of typing.</p>
-   <button class="primary" onclick="startVoice()">Start Microphone</button>
-   <p id="micStatus" class="small-note">Microphone ready when supported by your browser.</p>
-  </div>
-  <div class="card" style="margin-top:15px">
-   <h3>🔊 Voice Output</h3>
-   <label class="muted">Choose available voice</label>
-   <select class="field" id="voiceSelect"></select>
-   <label class="muted">Speech speed</label>
-   <input class="field" id="voiceRate" type="range" min=".5" max="2" step=".1" value="1">
-   <label class="muted">Pitch</label>
-   <input class="field" id="voicePitch" type="range" min=".5" max="2" step=".1" value="1">
-   <div class="voice-row">
-    <button class="primary" onclick="testVoice()">▶ Test Voice</button>
-    <button class="secondary" onclick="stopVoice()">⏹ Stop</button>
-   </div>
-   <p class="small-note">Available voices depend on your device and browser. Male/female labels are not always provided by the browser.</p>
-  </div>
- </section>
-
- <section class="page" id="history">
-  <h1 class="gradient">Chat History</h1>
-  <p class="subtitle">Your recent conversations on this device</p>
-  <button class="danger" onclick="clearHistory()">Clear History</button>
-  <div id="historyList" style="margin-top:15px"></div>
- </section>
-
- <section class="page" id="settings">
-  <h1 class="gradient">Settings ⚙️</h1>
-  <p class="subtitle">Personalize your HASSAN AI experience</p>
-  <div class="card">
-   <h3>🎨 Appearance</h3>
-   <label class="muted">Theme</label>
-   <select class="field" id="themeSelect" onchange="changeTheme()">
-    <option value="neon">Neon Cyber</option>
-    <option value="blue">Electric Blue</option>
-    <option value="purple">Purple Galaxy</option>
-   </select>
-  </div>
-  <div class="card" style="margin-top:15px">
-   <h3>🔊 Voice preferences</h3>
-   <label><input type="checkbox" id="autoSpeak"> Automatically speak AI replies</label>
-   <p class="small-note">Uses your device's speech engine.</p>
-  </div>
-  <div class="card" style="margin-top:15px">
-   <h3>ℹ️ About</h3>
-   <p>HASSAN AI — Your personal AI assistant.</p>
-   <p class="muted">Version 2.0 | Powered by Gemini</p>
-  </div>
- </section>
-
+<header class="topbar">
+ <div style="display:flex;align-items:center;gap:12px">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="top-title" id="topTitle">DASHBOARD</div>
  </div>
- <footer class="note">HASSAN AI • BUILT FOR THE FUTURE ⚡</footer>
+ <div class="online">SYSTEM ONLINE</div>
+</header>
+
+<div class="content">
+
+<section class="page active" id="dashboard">
+ <div class="hero">
+  <h2 class="gradient">WELCOME TO HASSAN AI ⚡</h2>
+  <p>Your personal AI assistant. Think beyond limits.</p>
+  <button class="primary" onclick="showPage('chat')">START CHAT →</button>
+ </div>
+ <h1>Dashboard</h1>
+ <p class="subtitle">Your AI control center</p>
+ <div class="grid">
+  <div class="card"><div class="stat-icon">💬</div><div class="stat-value" id="chatCount">0</div><div class="muted">Messages sent</div></div>
+  <div class="card"><div class="stat-icon">🧰</div><div class="stat-value">6+</div><div class="muted">AI tools</div></div>
+  <div class="card"><div class="stat-icon">🎙️</div><div class="stat-value">VOICE</div><div class="muted">Voice assistant</div></div>
+  <div class="card"><div class="stat-icon">🟢</div><div class="stat-value">ONLINE</div><div class="muted">Website status</div></div>
+ </div>
+ <h3 class="section-title">QUICK ACCESS</h3>
+ <div class="quick-grid">
+  <button class="quick" onclick="showPage('chat')">💬<b>AI Chat</b><span class="muted">Ask anything</span></button>
+  <button class="quick" onclick="showPage('tools')">🧠<b>AI Tools</b><span class="muted">Write, code, translate</span></button>
+  <button class="quick" onclick="showPage('voice')">🎤<b>Voice Studio</b><span class="muted">Talk to your AI</span></button>
+ </div>
+</section>
+
+<section class="page" id="chat">
+ <h1 class="gradient">AI CHAT</h1>
+ <p class="subtitle">Talk with your intelligent assistant</p>
+ <div class="chat-layout">
+  <div class="chat-messages" id="messages">
+   <div class="welcome" id="welcome">
+    <h2 class="gradient">HELLO, HUMAN! 👋</h2>
+    <p class="muted">I am HASSAN AI. How can I help you today?</p>
+   </div>
+  </div>
+  <div class="composer">
+   <button class="icon-btn" onclick="startVoice()">🎤</button>
+   <input id="question" placeholder="Ask Hassan AI anything..." onkeydown="if(event.key==='Enter')send()">
+   <button class="icon-btn" id="sendBtn" onclick="send()">➤</button>
+  </div>
+  <p class="small-note">AI can make mistakes. Check important information.</p>
+ </div>
+</section>
+
+<section class="page" id="tools">
+ <h1 class="gradient">AI TOOLS</h1>
+ <p class="subtitle">Choose a tool and let AI do the work</p>
+ <div class="tool-grid">
+  <div class="tool-card">✍️<h3>AI Writer</h3><p class="muted">Write emails, posts and essays.</p><button class="primary" onclick="useTool('Write something for me: ')">Open Tool</button></div>
+  <div class="tool-card">💻<h3>Code Assistant</h3><p class="muted">Generate and explain code.</p><button class="primary" onclick="useTool('Help me write code for: ')">Open Tool</button></div>
+  <div class="tool-card">🌍<h3>Translator</h3><p class="muted">Translate between languages.</p><button class="primary" onclick="useTool('Translate this into English: ')">Open Tool</button></div>
+  <div class="tool-card">📝<h3>Summarizer</h3><p class="muted">Summarize long text.</p><button class="primary" onclick="useTool('Summarize this text: ')">Open Tool</button></div>
+  <div class="tool-card">💡<h3>Idea Generator</h3><p class="muted">Discover creative ideas.</p><button class="primary" onclick="useTool('Give me creative ideas about: ')">Open Tool</button></div>
+  <div class="tool-card">📚<h3>Study Assistant</h3><p class="muted">Explain topics and concepts.</p><button class="primary" onclick="useTool('Explain this topic simply: ')">Open Tool</button></div>
+ </div>
+ <p class="small-note">Tools use your connected Gemini chat function. Image generation needs a separate service.</p>
+</section>
+
+<section class="page" id="voice">
+ <h1 class="gradient">VOICE STUDIO 🎙️</h1>
+ <p class="subtitle">Customize how HASSAN AI speaks</p>
+ <div class="card">
+  <h3>🎤 VOICE INPUT</h3>
+  <p class="muted">Speak your question instead of typing.</p>
+  <button class="primary" onclick="startVoice()">Start Microphone</button>
+  <p id="micStatus" class="small-note">Microphone ready when supported by your browser.</p>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>🔊 VOICE OUTPUT</h3>
+  <label class="muted">Choose available voice</label>
+  <select class="field" id="voiceSelect"></select>
+  <label class="muted">Speech speed</label>
+  <input class="field" id="voiceRate" type="range" min=".5" max="2" step=".1" value="1">
+  <label class="muted">Pitch</label>
+  <input class="field" id="voicePitch" type="range" min=".5" max="2" step=".1" value="1">
+  <div class="voice-row">
+   <button class="primary" onclick="testVoice()">▶ Test Voice</button>
+   <button class="secondary" onclick="stopVoice()">⏹ Stop</button>
+  </div>
+  <p class="small-note">Voices depend on your device and browser. Male/female labels may not be provided.</p>
+ </div>
+</section>
+
+<section class="page" id="history">
+ <h1 class="gradient">CHAT HISTORY</h1>
+ <p class="subtitle">Your recent conversations on this device</p>
+ <button class="danger" onclick="clearHistory()">Clear History</button>
+ <div id="historyList" style="margin-top:15px"></div>
+</section>
+
+<section class="page" id="settings">
+ <h1 class="gradient">SETTINGS ⚙️</h1>
+ <p class="subtitle">Personalize your HASSAN AI experience</p>
+ <div class="card">
+  <h3>🎨 APPEARANCE</h3>
+  <label class="muted">Theme</label>
+  <select class="field" id="themeSelect" onchange="changeTheme()">
+   <option value="neon">Neon Cyber</option>
+   <option value="blue">Electric Blue</option>
+   <option value="purple">Purple Galaxy</option>
+  </select>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>🔊 VOICE PREFERENCES</h3>
+  <label><input type="checkbox" id="autoSpeak"> Automatically speak AI replies</label>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>ℹ️ ABOUT</h3>
+  <p>HASSAN AI — Your personal AI assistant.</p>
+  <p class="muted">Version 3.0 | Powered by Gemini</p>
+ </div>
+</section>
+
+</div>
+<footer class="note">HASSAN AI • BUILT FOR THE FUTURE ⚡</footer>
 </main>
 </div>
 
 <script>
-let totalMessages=0;
 let historyData=JSON.parse(localStorage.getItem("hassanHistory")||"[]");
-let chatData=[];
+let totalMessages=0;
 let availableVoices=[];
 
 function showPage(id,button){
@@ -162,13 +553,17 @@ function showPage(id,button){
  document.getElementById(id).classList.add("active");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
- else document.querySelectorAll(".nav button").forEach(b=>{if(b.getAttribute("onclick")?.includes("'"+id+"'"))b.classList.add("active")});
+ else document.querySelectorAll(".nav button").forEach(b=>{
+  if(b.getAttribute("onclick")?.includes("'"+id+"'"))b.classList.add("active");
+ });
  document.getElementById("topTitle").textContent=id.toUpperCase();
  document.getElementById("sidebar").classList.remove("open");
  if(id==="history")renderHistory();
  if(id==="voice")loadVoices();
 }
-function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
 function useTool(prompt){
  showPage("chat");
  document.getElementById("question").value=prompt;
@@ -179,6 +574,17 @@ function updateCount(){
 }
 function saveHistory(){
  localStorage.setItem("hassanHistory",JSON.stringify(historyData));
+}
+function addMessage(text,type){
+ const chat=document.getElementById("messages");
+ const el=document.createElement("div");
+ el.className="message "+type;
+ el.textContent=text;
+ chat.appendChild(el);
+ totalMessages++;
+ updateCount();
+ chat.scrollTop=chat.scrollHeight;
+ return el;
 }
 async function send(){
  const input=document.getElementById("question");
@@ -192,7 +598,7 @@ async function send(){
  btn.disabled=true;
  const b=document.createElement("div");
  b.className="message bot";
- b.textContent="⚡ HASSAN AI is thinking...";
+ b.textContent="⚡ HASSAN AI IS THINKING...";
  chat.appendChild(b);
  chat.scrollTop=chat.scrollHeight;
  try{
@@ -215,39 +621,33 @@ async function send(){
   saveHistory();
   if(document.getElementById("autoSpeak").checked)speakReply(reply);
  }catch(e){
-  b.textContent="Error: "+e.message;
+  b.textContent="ERROR: "+e.message;
  }finally{
   btn.disabled=false;
   input.focus();
   chat.scrollTop=chat.scrollHeight;
  }
 }
-function addMessage(text,type){
- const chat=document.getElementById("messages");
- const el=document.createElement("div");
- el.className="message "+type;
- el.textContent=text;
- chat.appendChild(el);
- totalMessages++;
- updateCount();
- chat.scrollTop=chat.scrollHeight;
-}
 function renderHistory(){
  const list=document.getElementById("historyList");
  list.innerHTML="";
- if(!historyData.length){list.textContent="No saved conversations yet.";return}
- historyData.forEach((item,i)=>{
+ if(!historyData.length){
+  list.textContent="No saved conversations yet.";
+  return;
+ }
+ historyData.forEach(item=>{
   const el=document.createElement("div");
   el.className="history-item";
   const title=document.createElement("b");
   title.textContent=item.q;
   const preview=document.createElement("p");
   preview.className="muted";
-  preview.textContent=item.a.slice(0,120);
+  preview.textContent=(item.a||"").slice(0,120);
   el.append(title,preview);
   el.onclick=()=>{
    showPage("chat");
-   document.getElementById("messages").innerHTML="";
+   const chat=document.getElementById("messages");
+   chat.innerHTML="";
    addMessage(item.q,"user");
    addMessage(item.a,"bot");
   };
@@ -262,12 +662,17 @@ function clearHistory(){
  }
 }
 function startVoice(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){alert("Voice input is not supported in this browser. Try Chrome.");return}
- const recognition=new SpeechRecognition();
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  alert("Voice input is not supported. Try Chrome.");
+  return;
+ }
+ const recognition=new Recognition();
  recognition.lang="ur-PK";
  recognition.interimResults=false;
- recognition.onstart=()=>document.getElementById("micStatus").textContent="Listening...";
+ recognition.onstart=()=>{
+  document.getElementById("micStatus").textContent="Listening...";
+ };
  recognition.onresult=e=>{
   document.getElementById("question").value=e.results[0][0].transcript;
   document.getElementById("micStatus").textContent="Speech converted to text.";
@@ -275,7 +680,6 @@ function startVoice(){
  recognition.onerror=e=>{
   document.getElementById("micStatus").textContent="Microphone error: "+e.error;
  };
- recognition.onend=()=>{};
  recognition.start();
 }
 function loadVoices(){
@@ -284,15 +688,15 @@ function loadVoices(){
  const select=document.getElementById("voiceSelect");
  select.innerHTML="";
  availableVoices.forEach((v,i)=>{
-  const opt=document.createElement("option");
-  opt.value=i;
-  opt.textContent=v.name+" ("+v.lang+")";
-  select.appendChild(opt);
+  const option=document.createElement("option");
+  option.value=i;
+  option.textContent=v.name+" ("+v.lang+")";
+  select.appendChild(option);
  });
  if(!availableVoices.length){
-  const opt=document.createElement("option");
-  opt.textContent="No voices found on device";
-  select.appendChild(opt);
+  const option=document.createElement("option");
+  option.textContent="No voices found on device";
+  select.appendChild(option);
  }
 }
 if("speechSynthesis" in window){
@@ -300,7 +704,10 @@ if("speechSynthesis" in window){
  speechSynthesis.onvoiceschanged=loadVoices;
 }
 function speakReply(text){
- if(!("speechSynthesis" in window)){alert("Voice output not supported.");return}
+ if(!("speechSynthesis" in window)){
+  alert("Voice output not supported.");
+  return;
+ }
  speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
  const selected=availableVoices[document.getElementById("voiceSelect").value];
@@ -310,8 +717,12 @@ function speakReply(text){
  utterance.lang=selected?.lang||"ur-PK";
  speechSynthesis.speak(utterance);
 }
-function testVoice(){speakReply("Hello! I am HASSAN AI. How can I help you today?")}
-function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel()}
+function testVoice(){
+ speakReply("Hello! I am HASSAN AI. How can I help you today?");
+}
+function stopVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+}
 function changeTheme(){
  const value=document.getElementById("themeSelect").value;
  if(value==="blue"){
@@ -323,9 +734,9 @@ function changeTheme(){
   document.documentElement.style.setProperty("--purple","#8d35ff");
   document.documentElement.style.setProperty("--pink","#f03cff");
  }else{
-  document.documentElement.style.setProperty("--blue","#00dfff");
-  document.documentElement.style.setProperty("--purple","#984cff");
-  document.documentElement.style.setProperty("--pink","#ef40dc");
+  document.documentElement.style.setProperty("--blue","#00eaff");
+  document.documentElement.style.setProperty("--purple","#a000ff");
+  document.documentElement.style.setProperty("--pink","#ff00c8");
  }
 }
 </script>
