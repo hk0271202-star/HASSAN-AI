@@ -142,6 +142,30 @@ async function send() {
 document.getElementById("question").addEventListener("keydown", function(e) {
   if (e.key === "Enter") send();
 });
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice input is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "ur-PK";
+  recognition.onresult = function(event) {
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+  };
+  recognition.start();
+}
+
+function speakReply(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "ur-PK";
+  window.speechSynthesis.speak(speech);
+}
+
 </script>
 
 </body>
