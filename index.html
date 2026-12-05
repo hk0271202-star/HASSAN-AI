@@ -1,292 +1,333 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HASSAN AI</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #050510;
-  color: white;
-  font-family: Arial, sans-serif;
-  height: 100vh;
-  overflow: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  background:
-    radial-gradient(circle at 20% 30%, #32106c55, transparent 35%),
-    radial-gradient(circle at 80% 70%, #004b9955, transparent 35%);
-  animation: glow 8s infinite alternate;
-  z-index: -1;
-}
-
-@keyframes glow {
-  from { transform: translate(0,0) scale(1); }
-  to { transform: translate(5%, -5%) scale(1.15); }
-}
-
-header {
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  border-bottom: 1px solid #6c38ff66;
-  background: #080817cc;
-  box-shadow: 0 0 25px #5420ff33;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: #fff;
-  text-shadow: 0 0 8px #8c4dff, 0 0 20px #5c3bff;
-}
-
-.status {
-  color: #00ffb3;
-  font-size: 12px;
-}
-
-.status::before {
-  content: "● ";
-}
-
-#chat {
-  height: calc(100vh - 155px);
-  overflow-y: auto;
-  padding: 20px;
-  max-width: 850px;
-  margin: auto;
-}
-
-.welcome {
-  text-align: center;
-  margin-top: 17vh;
-}
-
-.welcome h1 {
-  font-size: 38px;
-  background: linear-gradient(90deg,#00eaff,#a855ff,#ff35d3);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 25px #733bff66;
-}
-
-.welcome p {
-  color: #aaa9c9;
-}
-
-.message {
-  padding: 15px 17px;
-  margin: 15px 0;
-  border-radius: 16px;
-  max-width: 85%;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.user {
-  margin-left: auto;
-  background: linear-gradient(120deg,#173f83,#51218b);
-  border: 1px solid #498dff;
-  box-shadow: 0 0 15px #245bff44;
-}
-
-.bot {
-  margin-right: auto;
-  background: #111326;
-  border: 1px solid #8b45ff;
-  box-shadow: 0 0 15px #803bff33;
-}
-
-.voiceBtn {
-  display: block;
-  margin-top: 12px;
-  padding: 8px 13px;
-  border: 1px solid #00eaff;
-  border-radius: 20px;
-  color: #00eaff;
-  background: #071322;
-  cursor: pointer;
-}
-
-footer {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  padding: 13px;
-  display: flex;
-  gap: 9px;
-  background: #080817ee;
-  border-top: 1px solid #713cff77;
-}
-
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border-radius: 30px;
-  border: 1px solid #713cff;
-  background: #111326;
-  color: white;
-  outline: none;
-  font-size: 15px;
-  box-shadow: 0 0 12px #713cff33;
-}
-
-button {
-  border: 1px solid #00dfff;
-  background: linear-gradient(135deg,#174b91,#6725a9);
-  color: white;
-  border-radius: 50%;
-  width: 48px;
-  min-width: 48px;
-  font-size: 19px;
-  cursor: pointer;
-  box-shadow: 0 0 15px #315bff66;
-}
-
-button:disabled {
-  opacity: .5;
-}
-
-button:active {
-  transform: scale(.94);
-}
-
-@media(max-width:500px) {
-  .welcome h1 { font-size: 30px; }
-  #chat { padding: 14px; }
-  .message { max-width: 92%; }
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .quick-grid,.tool-grid{grid-template-columns:1fr}
+ .message{max-width:95%}
+ .welcome h2{font-size:27px}
 }
 </style>
 </head>
-
 <body>
+<div class="app">
 
-<header>
-  <div class="logo">⚡ HASSAN AI</div>
-  <div class="status">ONLINE</div>
-</header>
+<aside class="sidebar" id="sidebar">
+ <div class="logo">⚡ HASSAN <span>AI</span></div>
+ <div class="nav-label">MAIN MENU</div>
+ <nav class="nav">
+  <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+  <button onclick="showPage('chat',this)">💬 AI Chat</button>
+  <button onclick="showPage('tools',this)">🧰 AI Tools</button>
+  <button onclick="showPage('voice',this)">🎙️ Voice Studio</button>
+  <button onclick="showPage('history',this)">🕘 Chat History</button>
+  <div class="nav-label">PREFERENCES</div>
+  <button onclick="showPage('settings',this)">⚙️ Settings</button>
+ </nav>
+ <div class="side-bottom small-note">HASSAN AI v2.0<br>Powered by Gemini</div>
+</aside>
 
-<div id="chat">
-  <div class="welcome" id="welcome">
-    <h1>WELCOME TO HASSAN AI</h1>
-    <p>Your futuristic AI assistant is ready.</p>
-    <p>Ask anything. Think beyond limits. ⚡</p>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+   <button class="menu-btn" onclick="toggleMenu()">☰</button>
+   <div class="top-title" id="topTitle">DASHBOARD</div>
   </div>
+  <div class="online">SYSTEM ONLINE</div>
+ </header>
+
+ <div class="content">
+
+ <section class="page active" id="dashboard">
+  <div class="hero">
+   <h2 class="gradient">WELCOME TO HASSAN AI ⚡</h2>
+   <p>Your personal AI assistant. Think beyond limits.</p>
+   <button class="primary" onclick="showPage('chat')">Start Chat →</button>
+  </div>
+  <h1>Dashboard</h1>
+  <p class="subtitle">Your AI control center</p>
+  <div class="grid">
+   <div class="card"><div class="stat-icon">💬</div><div class="stat-value" id="chatCount">0</div><div class="muted">Messages sent</div></div>
+   <div class="card"><div class="stat-icon">🧰</div><div class="stat-value">6+</div><div class="muted">AI tools</div></div>
+   <div class="card"><div class="stat-icon">🎙️</div><div class="stat-value">Voice</div><div class="muted">Voice assistant</div></div>
+   <div class="card"><div class="stat-icon">🟢</div><div class="stat-value">Online</div><div class="muted">Website status</div></div>
+  </div>
+  <h3 class="section-title">Quick Access</h3>
+  <div class="quick-grid">
+   <button class="quick" onclick="showPage('chat')">💬<b>AI Chat</b><span class="muted">Ask anything</span></button>
+   <button class="quick" onclick="showPage('tools')">🧠<b>AI Tools</b><span class="muted">Write, code, translate</span></button>
+   <button class="quick" onclick="showPage('voice')">🎤<b>Voice Studio</b><span class="muted">Talk to your AI</span></button>
+  </div>
+ </section>
+
+ <section class="page" id="chat">
+  <h1 class="gradient">AI Chat</h1>
+  <p class="subtitle">Talk with your intelligent assistant</p>
+  <div class="chat-layout">
+   <div class="chat-messages" id="messages">
+    <div class="welcome" id="welcome">
+     <h2 class="gradient">HELLO, HUMAN! 👋</h2>
+     <p class="muted">I am HASSAN AI. How can I help you today?</p>
+    </div>
+   </div>
+   <div class="composer">
+    <button class="icon-btn" onclick="startVoice()" title="Speak">🎤</button>
+    <input id="question" placeholder="Ask Hassan AI anything..." onkeydown="if(event.key==='Enter')send()">
+    <button class="icon-btn" id="sendBtn" onclick="send()">➤</button>
+   </div>
+   <p class="small-note">AI can make mistakes. Check important information.</p>
+  </div>
+ </section>
+
+ <section class="page" id="tools">
+  <h1 class="gradient">AI Tools</h1>
+  <p class="subtitle">Choose a tool and let AI do the work</p>
+  <div class="tool-grid">
+   <div class="tool-card"><div>✍️</div><h3>AI Writer</h3><p class="muted">Write emails, posts and essays.</p><button class="primary" onclick="useTool('Write something for me: ')">Open Tool</button></div>
+   <div class="tool-card"><div>💻</div><h3>Code Assistant</h3><p class="muted">Generate and explain code.</p><button class="primary" onclick="useTool('Help me write code for: ')">Open Tool</button></div>
+   <div class="tool-card"><div>🌍</div><h3>Translator</h3><p class="muted">Translate between languages.</p><button class="primary" onclick="useTool('Translate this into English: ')">Open Tool</button></div>
+   <div class="tool-card"><div>📝</div><h3>Summarizer</h3><p class="muted">Summarize long text.</p><button class="primary" onclick="useTool('Summarize this text: ')">Open Tool</button></div>
+   <div class="tool-card"><div>💡</div><h3>Idea Generator</h3><p class="muted">Discover creative ideas.</p><button class="primary" onclick="useTool('Give me creative ideas about: ')">Open Tool</button></div>
+   <div class="tool-card"><div>📚</div><h3>Study Assistant</h3><p class="muted">Explain topics and concepts.</p><button class="primary" onclick="useTool('Explain this topic simply: ')">Open Tool</button></div>
+  </div>
+  <p class="small-note">These tools use your connected Gemini chat function. Image generation requires a separate image-generation service.</p>
+ </section>
+
+ <section class="page" id="voice">
+  <h1 class="gradient">Voice Studio 🎙️</h1>
+  <p class="subtitle">Customize how HASSAN AI speaks</p>
+  <div class="card">
+   <h3>🎤 Voice Input</h3>
+   <p class="muted">Speak your question instead of typing.</p>
+   <button class="primary" onclick="startVoice()">Start Microphone</button>
+   <p id="micStatus" class="small-note">Microphone ready when supported by your browser.</p>
+  </div>
+  <div class="card" style="margin-top:15px">
+   <h3>🔊 Voice Output</h3>
+   <label class="muted">Choose available voice</label>
+   <select class="field" id="voiceSelect"></select>
+   <label class="muted">Speech speed</label>
+   <input class="field" id="voiceRate" type="range" min=".5" max="2" step=".1" value="1">
+   <label class="muted">Pitch</label>
+   <input class="field" id="voicePitch" type="range" min=".5" max="2" step=".1" value="1">
+   <div class="voice-row">
+    <button class="primary" onclick="testVoice()">▶ Test Voice</button>
+    <button class="secondary" onclick="stopVoice()">⏹ Stop</button>
+   </div>
+   <p class="small-note">Available voices depend on your device and browser. Male/female labels are not always provided by the browser.</p>
+  </div>
+ </section>
+
+ <section class="page" id="history">
+  <h1 class="gradient">Chat History</h1>
+  <p class="subtitle">Your recent conversations on this device</p>
+  <button class="danger" onclick="clearHistory()">Clear History</button>
+  <div id="historyList" style="margin-top:15px"></div>
+ </section>
+
+ <section class="page" id="settings">
+  <h1 class="gradient">Settings ⚙️</h1>
+  <p class="subtitle">Personalize your HASSAN AI experience</p>
+  <div class="card">
+   <h3>🎨 Appearance</h3>
+   <label class="muted">Theme</label>
+   <select class="field" id="themeSelect" onchange="changeTheme()">
+    <option value="neon">Neon Cyber</option>
+    <option value="blue">Electric Blue</option>
+    <option value="purple">Purple Galaxy</option>
+   </select>
+  </div>
+  <div class="card" style="margin-top:15px">
+   <h3>🔊 Voice preferences</h3>
+   <label><input type="checkbox" id="autoSpeak"> Automatically speak AI replies</label>
+   <p class="small-note">Uses your device's speech engine.</p>
+  </div>
+  <div class="card" style="margin-top:15px">
+   <h3>ℹ️ About</h3>
+   <p>HASSAN AI — Your personal AI assistant.</p>
+   <p class="muted">Version 2.0 | Powered by Gemini</p>
+  </div>
+ </section>
+
+ </div>
+ <footer class="note">HASSAN AI • BUILT FOR THE FUTURE ⚡</footer>
+</main>
 </div>
 
-<footer>
-  <button onclick="startVoice()" title="Voice input">🎤</button>
-  <input id="question" placeholder="Ask Hassan AI anything...">
-  <button id="sendBtn" onclick="send()">➤</button>
-</footer>
-
 <script>
-async function send() {
-  const input = document.getElementById("question");
-  const chat = document.getElementById("chat");
-  const btn = document.getElementById("sendBtn");
-  const q = input.value.trim();
+let totalMessages=0;
+let historyData=JSON.parse(localStorage.getItem("hassanHistory")||"[]");
+let chatData=[];
+let availableVoices=[];
 
-  if (!q || btn.disabled) return;
-
-  document.getElementById("welcome")?.remove();
-
-  const u = document.createElement("div");
-  u.className = "message user";
-  u.textContent = q;
-  chat.appendChild(u);
-
-  input.value = "";
-  btn.disabled = true;
-
-  const b = document.createElement("div");
-  b.className = "message bot";
-  b.textContent = "⚡ Hassan AI is thinking...";
-  chat.appendChild(b);
-  chat.scrollTop = chat.scrollHeight;
-
-  try {
-    const response = await fetch("/.netlify/functions/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: q })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "API error");
-    }
-
-    const reply = data.reply || "Koi jawab nahi mila.";
-    b.textContent = reply;
-
-    const voiceBtn = document.createElement("button");
-    voiceBtn.className = "voiceBtn";
-    voiceBtn.textContent = "🔊 Listen";
-    voiceBtn.onclick = () => speakReply(reply);
-    b.appendChild(voiceBtn);
-
-  } catch (error) {
-    console.error(error);
-    b.textContent = "ERROR: " + error.message;
-  } finally {
-    btn.disabled = false;
-    input.focus();
-    chat.scrollTop = chat.scrollHeight;
-  }
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else document.querySelectorAll(".nav button").forEach(b=>{if(b.getAttribute("onclick")?.includes("'"+id+"'"))b.classList.add("active")});
+ document.getElementById("topTitle").textContent=id.toUpperCase();
+ document.getElementById("sidebar").classList.remove("open");
+ if(id==="history")renderHistory();
+ if(id==="voice")loadVoices();
 }
-
-document.getElementById("question").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") send();
-});
-
-function startVoice() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    alert("Voice input is not supported in this browser.");
-    return;
-  }
-
-  const recognition = new SpeechRecognition();
-  recognition.lang = "ur-PK";
-  recognition.onresult = function(event) {
-    document.getElementById("question").value =
-      event.results[0][0].transcript;
-  };
-  recognition.onerror = function() {
-    alert("Mic permission check karo ya dobara try karo.");
-  };
-  recognition.start();
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function useTool(prompt){
+ showPage("chat");
+ document.getElementById("question").value=prompt;
+ document.getElementById("question").focus();
 }
-
-function speakReply(text) {
-  window.speechSynthesis.cancel();
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "ur-PK";
-  window.speechSynthesis.speak(speech);
+function updateCount(){
+ document.getElementById("chatCount").textContent=totalMessages;
+}
+function saveHistory(){
+ localStorage.setItem("hassanHistory",JSON.stringify(historyData));
+}
+async function send(){
+ const input=document.getElementById("question");
+ const q=input.value.trim();
+ const btn=document.getElementById("sendBtn");
+ const chat=document.getElementById("messages");
+ if(!q||btn.disabled)return;
+ document.getElementById("welcome")?.remove();
+ addMessage(q,"user");
+ input.value="";
+ btn.disabled=true;
+ const b=document.createElement("div");
+ b.className="message bot";
+ b.textContent="⚡ HASSAN AI is thinking...";
+ chat.appendChild(b);
+ chat.scrollTop=chat.scrollHeight;
+ try{
+  const response=await fetch("/.netlify/functions/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:q})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"API error");
+  const reply=data.reply||"Koi jawab nahi mila.";
+  b.textContent=reply;
+  const speak=document.createElement("button");
+  speak.className="voice-btn";
+  speak.textContent="🔊 Listen";
+  speak.onclick=()=>speakReply(reply);
+  b.appendChild(speak);
+  historyData.unshift({q:q,a:reply});
+  historyData=historyData.slice(0,50);
+  saveHistory();
+  if(document.getElementById("autoSpeak").checked)speakReply(reply);
+ }catch(e){
+  b.textContent="Error: "+e.message;
+ }finally{
+  btn.disabled=false;
+  input.focus();
+  chat.scrollTop=chat.scrollHeight;
+ }
+}
+function addMessage(text,type){
+ const chat=document.getElementById("messages");
+ const el=document.createElement("div");
+ el.className="message "+type;
+ el.textContent=text;
+ chat.appendChild(el);
+ totalMessages++;
+ updateCount();
+ chat.scrollTop=chat.scrollHeight;
+}
+function renderHistory(){
+ const list=document.getElementById("historyList");
+ list.innerHTML="";
+ if(!historyData.length){list.textContent="No saved conversations yet.";return}
+ historyData.forEach((item,i)=>{
+  const el=document.createElement("div");
+  el.className="history-item";
+  const title=document.createElement("b");
+  title.textContent=item.q;
+  const preview=document.createElement("p");
+  preview.className="muted";
+  preview.textContent=item.a.slice(0,120);
+  el.append(title,preview);
+  el.onclick=()=>{
+   showPage("chat");
+   document.getElementById("messages").innerHTML="";
+   addMessage(item.q,"user");
+   addMessage(item.a,"bot");
+  };
+  list.appendChild(el);
+ });
+}
+function clearHistory(){
+ if(confirm("Delete all saved chat history?")){
+  historyData=[];
+  saveHistory();
+  renderHistory();
+ }
+}
+function startVoice(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){alert("Voice input is not supported in this browser. Try Chrome.");return}
+ const recognition=new SpeechRecognition();
+ recognition.lang="ur-PK";
+ recognition.interimResults=false;
+ recognition.onstart=()=>document.getElementById("micStatus").textContent="Listening...";
+ recognition.onresult=e=>{
+  document.getElementById("question").value=e.results[0][0].transcript;
+  document.getElementById("micStatus").textContent="Speech converted to text.";
+ };
+ recognition.onerror=e=>{
+  document.getElementById("micStatus").textContent="Microphone error: "+e.error;
+ };
+ recognition.onend=()=>{};
+ recognition.start();
+}
+function loadVoices(){
+ if(!("speechSynthesis" in window))return;
+ availableVoices=speechSynthesis.getVoices();
+ const select=document.getElementById("voiceSelect");
+ select.innerHTML="";
+ availableVoices.forEach((v,i)=>{
+  const opt=document.createElement("option");
+  opt.value=i;
+  opt.textContent=v.name+" ("+v.lang+")";
+  select.appendChild(opt);
+ });
+ if(!availableVoices.length){
+  const opt=document.createElement("option");
+  opt.textContent="No voices found on device";
+  select.appendChild(opt);
+ }
+}
+if("speechSynthesis" in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
+function speakReply(text){
+ if(!("speechSynthesis" in window)){alert("Voice output not supported.");return}
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ const selected=availableVoices[document.getElementById("voiceSelect").value];
+ if(selected)utterance.voice=selected;
+ utterance.rate=Number(document.getElementById("voiceRate").value);
+ utterance.pitch=Number(document.getElementById("voicePitch").value);
+ utterance.lang=selected?.lang||"ur-PK";
+ speechSynthesis.speak(utterance);
+}
+function testVoice(){speakReply("Hello! I am HASSAN AI. How can I help you today?")}
+function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel()}
+function changeTheme(){
+ const value=document.getElementById("themeSelect").value;
+ if(value==="blue"){
+  document.documentElement.style.setProperty("--blue","#00aaff");
+  document.documentElement.style.setProperty("--purple","#315dff");
+  document.documentElement.style.setProperty("--pink","#00dfff");
+ }else if(value==="purple"){
+  document.documentElement.style.setProperty("--blue","#bd7aff");
+  document.documentElement.style.setProperty("--purple","#8d35ff");
+  document.documentElement.style.setProperty("--pink","#f03cff");
+ }else{
+  document.documentElement.style.setProperty("--blue","#00dfff");
+  document.documentElement.style.setProperty("--purple","#984cff");
+  document.documentElement.style.setProperty("--pink","#ef40dc");
+ }
 }
 </script>
-
 </body>
 </html>
