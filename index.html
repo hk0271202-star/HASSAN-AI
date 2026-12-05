@@ -5,87 +5,197 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HASSAN AI</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #101114;
+  background: #050510;
   color: white;
-  font-family: Arial;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  background:
+    radial-gradient(circle at 20% 30%, #32106c55, transparent 35%),
+    radial-gradient(circle at 80% 70%, #004b9955, transparent 35%);
+  animation: glow 8s infinite alternate;
+  z-index: -1;
+}
+
+@keyframes glow {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(5%, -5%) scale(1.15); }
+}
+
 header {
-  padding: 20px;
-  background: #191a20;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #6c38ff66;
+  background: #080817cc;
+  box-shadow: 0 0 25px #5420ff33;
+}
+
+.logo {
   font-size: 23px;
   font-weight: bold;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 8px #8c4dff, 0 0 20px #5c3bff;
 }
-main {
-  height: 78vh;
+
+.status {
+  color: #00ffb3;
+  font-size: 12px;
+}
+
+.status::before {
+  content: "● ";
+}
+
+#chat {
+  height: calc(100vh - 155px);
   overflow-y: auto;
-  padding: 18px;
+  padding: 20px;
+  max-width: 850px;
+  margin: auto;
 }
+
 .welcome {
   text-align: center;
-  margin-top: 100px;
+  margin-top: 17vh;
 }
-.welcome h1 { font-size: 30px; }
+
+.welcome h1 {
+  font-size: 38px;
+  background: linear-gradient(90deg,#00eaff,#a855ff,#ff35d3);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 25px #733bff66;
+}
+
+.welcome p {
+  color: #aaa9c9;
+}
+
 .message {
-  padding: 14px;
-  border-radius: 14px;
-  margin: 12px 0;
-  line-height: 1.5;
-  max-width: 90%;
-  white-space: pre-wrap;
+  padding: 15px 17px;
+  margin: 15px 0;
+  border-radius: 16px;
+  max-width: 85%;
+  line-height: 1.6;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
+
 .user {
-  background: #2859a5;
   margin-left: auto;
+  background: linear-gradient(120deg,#173f83,#51218b);
+  border: 1px solid #498dff;
+  box-shadow: 0 0 15px #245bff44;
 }
-.bot { background: #25262d; }
+
+.bot {
+  margin-right: auto;
+  background: #111326;
+  border: 1px solid #8b45ff;
+  box-shadow: 0 0 15px #803bff33;
+}
+
+.voiceBtn {
+  display: block;
+  margin-top: 12px;
+  padding: 8px 13px;
+  border: 1px solid #00eaff;
+  border-radius: 20px;
+  color: #00eaff;
+  background: #071322;
+  cursor: pointer;
+}
+
 footer {
   position: fixed;
   bottom: 0;
   width: 100%;
-  padding: 12px;
-  background: #191a20;
+  padding: 13px;
   display: flex;
-  gap: 8px;
+  gap: 9px;
+  background: #080817ee;
+  border-top: 1px solid #713cff77;
 }
+
 input {
   flex: 1;
-  padding: 14px;
-  border-radius: 25px;
-  border: 1px solid #555;
-  background: #292a30;
-  color: white;
   min-width: 0;
-}
-button {
-  border: none;
-  border-radius: 25px;
-  background: #3985ef;
+  padding: 15px;
+  border-radius: 30px;
+  border: 1px solid #713cff;
+  background: #111326;
   color: white;
-  padding: 12px 17px;
-  cursor: pointer;
+  outline: none;
+  font-size: 15px;
+  box-shadow: 0 0 12px #713cff33;
 }
-button:disabled { opacity: 0.5; }
+
+button {
+  border: 1px solid #00dfff;
+  background: linear-gradient(135deg,#174b91,#6725a9);
+  color: white;
+  border-radius: 50%;
+  width: 48px;
+  min-width: 48px;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #315bff66;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+@media(max-width:500px) {
+  .welcome h1 { font-size: 30px; }
+  #chat { padding: 14px; }
+  .message { max-width: 92%; }
+}
 </style>
 </head>
+
 <body>
 
-<header>✦ HASSAN AI</header>
+<header>
+  <div class="logo">⚡ HASSAN AI</div>
+  <div class="status">ONLINE</div>
+</header>
 
-<main id="chat">
-<div class="welcome" id="welcome">
-<h1>Assalam o Alaikum!</h1>
-<p>How can I help you today?</p>
+<div id="chat">
+  <div class="welcome" id="welcome">
+    <h1>WELCOME TO HASSAN AI</h1>
+    <p>Your futuristic AI assistant is ready.</p>
+    <p>Ask anything. Think beyond limits. ⚡</p>
+  </div>
 </div>
-</main>
 
 <footer>
-<input id="question" placeholder="Ask anything...">
-<button id="sendBtn" onclick="send()">➤</button>
+  <button onclick="startVoice()" title="Voice input">🎤</button>
+  <input id="question" placeholder="Ask Hassan AI anything...">
+  <button id="sendBtn" onclick="send()">➤</button>
 </footer>
 
 <script>
@@ -109,9 +219,8 @@ async function send() {
 
   const b = document.createElement("div");
   b.className = "message bot";
-  b.textContent = "Hassan AI soch raha hai...";
+  b.textContent = "⚡ Hassan AI is thinking...";
   chat.appendChild(b);
-
   chat.scrollTop = chat.scrollHeight;
 
   try {
@@ -127,7 +236,14 @@ async function send() {
       throw new Error(data.error || "API error");
     }
 
-    b.textContent = data.reply || "Koi jawab nahi mila.";
+    const reply = data.reply || "Koi jawab nahi mila.";
+    b.textContent = reply;
+
+    const voiceBtn = document.createElement("button");
+    voiceBtn.className = "voiceBtn";
+    voiceBtn.textContent = "🔊 Listen";
+    voiceBtn.onclick = () => speakReply(reply);
+    b.appendChild(voiceBtn);
 
   } catch (error) {
     console.error(error);
@@ -142,6 +258,7 @@ async function send() {
 document.getElementById("question").addEventListener("keydown", function(e) {
   if (e.key === "Enter") send();
 });
+
 function startVoice() {
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -157,15 +274,18 @@ function startVoice() {
     document.getElementById("question").value =
       event.results[0][0].transcript;
   };
+  recognition.onerror = function() {
+    alert("Mic permission check karo ya dobara try karo.");
+  };
   recognition.start();
 }
 
 function speakReply(text) {
+  window.speechSynthesis.cancel();
   const speech = new SpeechSynthesisUtterance(text);
   speech.lang = "ur-PK";
   window.speechSynthesis.speak(speech);
 }
-
 </script>
 
 </body>
