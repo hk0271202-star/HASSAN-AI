@@ -1,320 +1,187 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03030b">
-<title>HASSAN AI | Cyber Intelligence</title>
-<style>
-:root{--bg:#03030b;--panel:#0b0b19;--blue:#00eaff;--purple:#a000ff;--pink:#ff00c8;--text:#fff;--muted:#aaa9c5;--border:#34235d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:-50%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 20%,#7b00ff88,transparent 30%),radial-gradient(ellipse at 80% 30%,#00d9ff66,transparent 30%),radial-gradient(ellipse at 50% 85%,#ff00c855,transparent 35%),radial-gradient(ellipse at 10% 80%,#004cff66,transparent 30%);filter:blur(55px);animation:energyMove 10s ease-in-out infinite alternate}
-body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#00dfff0d 1px,transparent 1px),linear-gradient(90deg,#00dfff0d 1px,transparent 1px);background-size:45px 45px;animation:gridMove 12s linear infinite}
-@keyframes energyMove{0%{transform:translate(-5%,-3%) rotate(0) scale(1);filter:hue-rotate(0) blur(50px)}50%{transform:translate(4%,5%) rotate(8deg) scale(1.12);filter:hue-rotate(45deg) blur(60px)}100%{transform:translate(-2%,3%) rotate(-8deg) scale(1.2);filter:hue-rotate(90deg) blur(45px)}}
-@keyframes gridMove{from{background-position:0 0}to{background-position:45px 45px}}@keyframes pulse{from{text-shadow:0 0 8px var(--blue),0 0 18px var(--purple)}to{text-shadow:0 0 20px var(--blue),0 0 40px var(--pink),0 0 65px var(--purple)}}@keyframes borderGlow{0%,100%{border-color:#00dfff}50%{border-color:#c000ff}}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.app{position:relative;z-index:2;display:flex;min-height:100vh}.sidebar{width:245px;flex-shrink:0;background:#080817ef;backdrop-filter:blur(20px);border-right:1px solid var(--border);padding:18px 13px;display:flex;flex-direction:column}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px;padding:12px 8px 25px;animation:pulse 2s infinite alternate}.logo span{color:var(--blue)}.nav-label{font-size:11px;color:#777795;letter-spacing:2px;margin:15px 10px 8px}
-.nav button{display:flex;gap:12px;align-items:center;width:100%;padding:13px 12px;margin:4px 0;background:transparent;color:#bbb9d5;border:1px solid transparent;border-radius:10px;text-align:left;transition:.25s;cursor:pointer}
-.nav button:hover,.nav button.active{background:linear-gradient(100deg,#102c4d,#32104b);border-color:var(--blue);color:white;box-shadow:0 0 15px #00dfff33,0 0 25px #a000ff22}
-.side-bottom{margin-top:auto;color:#85839f;font-size:12px;line-height:1.7}.main{flex:1;min-width:0}.topbar{height:66px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#080817dd;backdrop-filter:blur(15px)}
-.top-title{font-weight:bold;letter-spacing:2px}.online{font-size:12px;color:#00ffb7}.online:before{content:"● "}.menu-btn{display:none;background:#19182d;color:white;border:1px solid var(--border);border-radius:8px;padding:8px 12px}
-.content{padding:24px;max-width:1250px;margin:auto}.page{display:none}.page.active{display:block;animation:appear .35s ease}h1{font-size:29px;margin:0 0 9px}.subtitle{color:var(--muted);font-size:14px;margin-bottom:23px}
-.gradient{background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));background-clip:text;-webkit-background-clip:text;color:transparent}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(145deg,#141429dd,#0e1020ee);backdrop-filter:blur(15px);border:1px solid var(--border);border-radius:15px;padding:18px;box-shadow:0 0 18px #5425aa18;transition:.3s}.card:hover{border-color:var(--blue);box-shadow:0 0 22px #00dfff44,0 0 35px #9b4dff33}
-.stat-icon{font-size:25px}.stat-value{font-size:25px;font-weight:bold;margin:13px 0 5px}.muted{color:var(--muted);font-size:13px}.section-title{font-size:17px;margin:27px 0 14px}
-.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quick{color:white;text-align:left;background:#111326dd;border:1px solid var(--border);border-radius:13px;padding:17px;transition:.3s;cursor:pointer}.quick:hover{border-color:var(--blue);box-shadow:0 0 20px #00dfff33}.quick b{display:block;margin:9px 0}
-.hero{border:1px solid #5841a0;border-radius:18px;padding:28px;background:linear-gradient(110deg,#111c36ee,#24113cee);box-shadow:0 0 30px #673cff33;margin-bottom:20px;animation:borderGlow 4s infinite}.hero h2{font-size:27px;margin:0 0 10px}.hero p{color:#ccc}
-.primary,.secondary,.danger{border:0;border-radius:10px;padding:12px 16px;color:white;background:linear-gradient(100deg,#087ea7,#7137bb);font-weight:bold;transition:.2s;cursor:pointer}.primary:hover{transform:scale(1.03);box-shadow:0 0 20px #00dfff88}.secondary{background:#20203a;border:1px solid var(--border)}.danger{background:#63283f}
-.chat-layout{display:flex;flex-direction:column;height:calc(100vh - 145px);min-height:420px}.chat-messages{flex:1;overflow:auto;padding:8px 3px}.message{padding:14px 16px;margin:12px 0;max-width:88%;border-radius:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.user{margin-left:auto;background:#192d55;border:1px solid #287bd1;box-shadow:0 0 15px #287bd144}.bot{background:#15152a;border:1px solid #7542a5;box-shadow:0 0 18px #984cff33}
-.composer{display:flex;gap:8px;padding:11px;background:#101020ee;border:1px solid var(--border);border-radius:15px}.composer input{flex:1;min-width:0;background:#0b0c1c;color:white;border:1px solid #39375e;border-radius:10px;padding:13px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 12px #00dfff33}.icon-btn{width:45px;min-width:45px;border:1px solid #087fa5;border-radius:10px;color:white;background:#14213b;font-size:18px;cursor:pointer}.voice-btn{margin:9px 8px 0 0;padding:7px 12px;border:1px solid var(--blue);border-radius:20px;color:var(--blue);background:#071322;cursor:pointer}
-.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tool-card{background:#121226ee;border:1px solid var(--border);border-radius:14px;padding:18px;transition:.3s}.tool-card:hover{border-color:var(--pink);box-shadow:0 0 20px #a000ff44}.tool-card h3{margin:8px 0}
-.field{display:block;width:100%;background:#0b0c1c;color:white;border:1px solid #39375e;border-radius:10px;padding:12px;margin:8px 0 16px}textarea.field{min-height:120px;resize:vertical}.voice-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.history-item{padding:14px;margin:9px 0;border:1px solid var(--border);border-radius:10px;background:#111326;cursor:pointer;overflow-wrap:anywhere}.history-item:hover{border-color:var(--blue)}
-.welcome{text-align:center;margin:auto;padding:25px}.welcome h2{font-size:34px}.small-note{font-size:12px;color:var(--muted);line-height:1.5}footer.note{padding:14px;text-align:center;color:#777;font-size:11px}
-.video-panel{background:linear-gradient(145deg,#111326,#090b18);border:1px solid var(--border);border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 0 20px #5425aa22}
-.video-preview{width:100%;max-height:360px;background:#000;border:1px solid #343052;border-radius:12px;display:block;margin:10px auto;object-fit:contain}
-.video-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.control label{display:block;color:var(--muted);font-size:13px;margin:7px 0}.control input,.control select{width:100%;accent-color:#00dfff}
-.video-status{padding:11px;background:#071322;border:1px solid #24506c;border-radius:9px;color:#9cefff;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.file-list{font-size:13px;color:#bcb9d5;line-height:1.8}.button-row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.tool-grid,.quick-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.sidebar{position:fixed;z-index:10;top:0;bottom:0;left:-260px;transition:.25s;box-shadow:10px 0 35px #0008}.sidebar.open{left:0}.menu-btn{display:block}.content{padding:17px 13px}.topbar{padding:0 13px}.grid{gap:9px}.card{padding:13px}.tool-grid,.quick-grid{grid-template-columns:1fr 1fr}.message{max-width:95%}.chat-layout{height:calc(100vh - 130px)}h1{font-size:25px}.welcome h2{font-size:27px}.video-controls{grid-template-columns:1fr}}
-</style>/* HASSAN AI OWNER PROFILE */
-.owner-card {
-  background: linear-gradient(145deg, #10152b, #080812);
-  border: 1px solid #00eaff;
-  border-radius: 20px;
-  padding: 25px;
-  color: white;
-  box-shadow: 0 0 20px #00eaff30;
-  max-width: 650px;
-  margin: 20px auto;
-}
-
-.owner-avatar {
-  width: 85px;
-  height: 85px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #00eaff, #a000ff);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  font-weight: bold;
-  color: white;
-  margin-bottom: 15px;
-}
-
-.owner-card h2 {
-  color: #00eaff;
-  margin: 8px 0;
-}
-
-.owner-role {
-  color: #b28cff;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-.owner-card p {
-  line-height: 1.7;
-  color: #d0d0df;
-}
-
-.owner-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 15px 0;
-}
-
-.owner-skills span {
-  background: #101d35;
-  border: 1px solid #00eaff70;
-  color: #00eaff;
-  padding: 8px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-.owner-instagram {
-  display: inline-block;
-  background: linear-gradient(45deg, #ff006a, #8a2be2);
-  color: white;
-  padding: 11px 20px;
-  border-radius: 10px;
-  text-decoration: none;
-  margin-top: 10px;
-}
-</head>
-<body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="logo">⚡ HASSAN <span>AI</span></div>
- <div class="nav-label">MAIN MENU</div>
- <nav class="nav">
-  <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
-  <button onclick="showPage('chat',this)">💬 AI Chat</button>
-  <button onclick="showPage('tools',this)">🧰 AI Tools</button>
-  <button onclick="showPage('video',this)">🎬 Video Studio</button>
-  <button onclick="showPage('voice',this)">🎙️ Voice Studio</button>
-  <button onclick="showPage('history',this)">🕘 Chat History</button>
-  <div class="nav-label">PREFERENCES</div>
-  <button onclick="showPage('settings',this)">⚙️ Settings</button>
- </nav>
- <div class="side-bottom">HASSAN AI v4.0<br>CYBER INTELLIGENCE ⚡</div>
-</aside>
-<main class="main">
-<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menu-btn" onclick="toggleMenu()">☰</button><div class="top-title" id="topTitle">DASHBOARD</div></div><div class="online">SYSTEM ONLINE</div></header>
-<div class="content">
-<section class="page active" id="dashboard">
- <div class="hero"><h2 class="gradient">WELCOME TO HASSAN AI ⚡</h2><p>Your personal AI assistant. Think beyond limits.</p><button class="primary" onclick="showPage('chat')">START CHAT →</button></div>
- <h1>Dashboard</h1><p class="subtitle">Your AI control center</p>
- <div class="grid">
-  <div class="card"><div class="stat-icon">💬</div><div class="stat-value" id="chatCount">0</div><div class="muted">Messages sent</div></div>
-  <div class="card"><div class="stat-icon">🧰</div><div class="stat-value">6+</div><div class="muted">AI tools</div></div>
-  <div class="card"><div class="stat-icon">🎬</div><div class="stat-value">7</div><div class="muted">Video editing tools</div></div>
-  <div class="card"><div class="stat-icon">🟢</div><div class="stat-value">ONLINE</div><div class="muted">Website status</div></div>
- </div>
- <h3 class="section-title">QUICK ACCESS</h3><div class="quick-grid">
-  <button class="quick" onclick="showPage('chat')">💬<b>AI Chat</b><span class="muted">Ask anything</span></button>
-  <button class="quick" onclick="showPage('tools')">🧠<b>AI Tools</b><span class="muted">Write, code, translate</span></button>
-  <button class="quick" onclick="showPage('video')">🎬<b>Video Studio</b><span class="muted">Edit and export clips</span></button>
- </div>
-</section>
-<section class="page" id="chat">
- <h1 class="gradient">AI CHAT</h1><p class="subtitle">Talk with your intelligent assistant</p>
- <div class="chat-layout"><div class="chat-messages" id="messages"><div class="welcome" id="welcome"><h2 class="gradient">HELLO, HUMAN! 👋</h2><p class="muted">I am HASSAN AI. How can I help you today?</p></div></div>
- <div class="composer"><button class="icon-btn" onclick="startVoice()">🎤</button><input id="question" placeholder="Ask Hassan AI anything..." onkeydown="if(event.key==='Enter')send()"><button class="icon-btn" id="sendBtn" onclick="send()">➤</button></div><p class="small-note">AI can make mistakes. Check important information.</p></div>
-</section>
-<section class="page" id="tools">
- <h1 class="gradient">AI TOOLS</h1><p class="subtitle">Choose a tool and let AI do the work</p><div class="tool-grid">
-  <div class="tool-card">✍️<h3>AI Writer</h3><p class="muted">Write emails, posts and essays.</p><button class="primary" onclick="useTool('Write something for me: ')">Open Tool</button></div>
-  <div class="tool-card">💻<h3>Code Assistant</h3><p class="muted">Generate and explain code.</p><button class="primary" onclick="useTool('Help me write code for: ')">Open Tool</button></div>
-  <div class="tool-card">🌍<h3>Translator</h3><p class="muted">Translate between languages.</p><button class="primary" onclick="useTool('Translate this into English: ')">Open Tool</button></div>
-  <div class="tool-card">📝<h3>Summarizer</h3><p class="muted">Summarize this text: <button class="primary" onclick="useTool('Summarize this text: ')">Open Tool</button></div>
-  <div class="tool-card">💡<h3>Idea Generator</h3><p class="muted">Discover creative ideas.</p><button class="primary" onclick="useTool('Give me creative ideas about: ')">Open Tool</button></div>
-  <div class="tool-card">📚<h3>Study Assistant</h3><p class="muted">Explain topics and concepts.</p><button class="primary" onclick="useTool('Explain this topic simply: ')">Open Tool</button></div>
- </div><p class="small-note">AI tools use your existing Gemini chat function.</p>
-</section>
-<section class="page" id="video">
- <h1 class="gradient">VIDEO STUDIO 🎬</h1><p class="subtitle">Trim, merge, add music, text, filters and export your videos</p>
- <div class="video-panel">
-  <h3>1. SELECT VIDEO CLIPS</h3><p class="muted">Choose one or more video files. Selected clips will be joined in order.</p>
-  <input class="field" id="videoFiles" type="file" accept="video/*" multiple>
-  <div class="file-list" id="videoFileList">No clips selected.</div>
-  <video id="videoPreview" class="video-preview" controls playsinline></video>
-  <div class="button-row"><button class="secondary" onclick="previewFirst()">▶ Preview first clip</button><button class="secondary" onclick="clearVideoFiles()">✕ Clear clips</button></div>
- </div>
- <div class="video-panel">
-  <h3>2. EDIT SETTINGS</h3><div class="video-controls">
-   <div class="control"><label for="trimStart">Trim start (seconds)</label><input id="trimStart" type="number" min="0" step=".1" value="0"></div>
-   <div class="control"><label for="trimEnd">Trim end (seconds; 0 = end)</label><input id="trimEnd" type="number" min="0" step=".1" value="0"></div>
-   <div class="control"><label for="videoSpeed">Playback speed</label><select id="videoSpeed" class="field"><option value=".5">0.5x Slow</option><option value=".75">0.75x</option><option value="1" selected>1x Normal</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x Fast</option></select></div>
-   <div class="control"><label for="videoFilter">Video filter</label><select id="videoFilter" class="field"><option value="none">Normal</option><option value="grayscale(1)">Black & White</option><option value="sepia(1)">Sepia</option><option value="contrast(1.35) saturate(1.3)">Vivid</option><option value="brightness(1.2) saturate(1.2)">Bright</option><option value="saturate(1.8)">Saturated</option><option value="contrast(1.3)">High Contrast</option></select></div>
-   <div class="control"><label for="overlayText">Text overlay</label><input id="overlayText" class="field" type="text" placeholder="Write text for your video"></div>
-   <div class="control"><label for="textPosition">Text position</label><select id="textPosition" class="field"><option value="bottom">Bottom</option><option value="top">Top</option><option value="center">Center</option></select></div>
-   <div class="control"><label for="musicFile">Background music (optional)</label><input id="musicFile" class="field" type="file" accept="audio/*"></div>
-   <div class="control"><label for="musicVolume">Music volume: <span id="musicVolumeLabel">35%</span></label><input id="musicVolume" type="range" min="0" max="1" step=".05" value=".35"></div>
-  </div>
-  <p class="small-note">Trim range, speed and visual effects apply to each selected clip. Music plays under the edited clips.</p>
- </div>
- <div class="video-panel">
-  <h3>3. EXPORT VIDEO</h3>
-  <p class="muted">Export records the edited clips into a WebM video. Keep clips short on mobile; processing happens on your device.</p>
-  <div class="button-row"><button class="primary" id="exportVideoBtn" onclick="exportEditedVideo()">⚡ Export video</button><button class="secondary" onclick="stopExport()">Stop export</button></div>
-  <div class="video-status" id="videoStatus">Ready. Select video clips to begin.</div>
-  <a id="downloadVideo" class="primary" style="display:none;margin-top:12px;text-decoration:none" download="hassan-ai-edited.webm">⬇ Download edited video</a>
- </div>
- <p class="small-note">Compatibility: export requires a browser with MediaRecorder and canvas capture support (Chrome recommended). Export format is WebM, not MP4. Very large videos may exceed your phone's memory.</p>
-</section>
-<section class="page" id="voice">
- <h1 class="gradient">VOICE STUDIO 🎙️</h1><p class="subtitle">Customize how HASSAN AI speaks</p>
- <div class="card"><h3>🎤 VOICE INPUT</h3><p class="muted">Speak your question instead of typing.</p><button class="primary" onclick="startVoice()">Start Microphone</button><p id="micStatus" class="small-note">Microphone ready when supported by your browser.</p></div>
- <div class="card" style="margin-top:15px"><h3>🔊 VOICE OUTPUT</h3><label class="muted">Choose available voice</label><select class="field" id="voiceSelect"></select><label class="muted">Speech speed</label><input class="field" id="voiceRate" type="range" min=".5" max="2" step=".1" value="1"><label class="muted">Pitch</label><input class="field" id="voicePitch" type="range" min=".5" max="2" step=".1" value="1"><div class="voice-row"><button class="primary" onclick="testVoice()">▶ Test Voice</button><button class="secondary" onclick="stopVoice()">⏹ Stop</button></div><p class="small-note">Voices depend on your device and browser.</p></div>
-</section>
-<section class="page" id="history"><h1 class="gradient">CHAT HISTORY</h1><p class="subtitle">Your recent conversations on this device</p><button class="danger" onclick="clearHistory()">Clear History</button><div id="historyList" style="margin-top:15px"></div></section>
-<section class="page" id="settings"><h1 class="gradient">SETTINGS ⚙️</h1><p class="subtitle">Personalize your HASSAN AI experience</p>
- <div class="card"><h3>🎨 APPEARANCE</h3><label class="muted">Theme</label><select class="field" id="themeSelect" onchange="changeTheme()"><option value="neon">Neon Cyber</option><option value="blue">Electric Blue</option><option value="purple">Purple Galaxy</option></select></div>
- <div class="card" style="margin-top:15px"><h3>🔊 VOICE PREFERENCES</h3><label><input type="checkbox" id="autoSpeak"> Automatically speak AI replies</label></div>
- <div class="card" style="margin-top:15px"><h3>ℹ️ ABOUT</h3><p>HASSAN AI — Your personal AI assistant.</p><p class="muted">Version 4.0 | Powered by Gemini | Video Studio</p></div>
-</section>
-</div>
-<footer class="note">HASSAN AI • BUILT FOR THE FUTURE ⚡</footer>
-</main></div>
-<script>
-let historyData=JSON.parse(localStorage.getItem("hassanHistory")||"[]"),totalMessages=0,availableVoices=[];
-function showPage(id,button){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");else document.querySelectorAll(".nav button").forEach(b=>{if(b.getAttribute("onclick")?.includes("'"+id+"'"))b.classList.add("active")});document.getElementById("topTitle").textContent=id.toUpperCase();document.getElementById("sidebar").classList.remove("open");if(id==="history")renderHistory();if(id==="voice")loadVoices()}
-function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
-function useTool(prompt){showPage("chat");document.getElementById("question").value=prompt;document.getElementById("question").focus()}
-function updateCount(){document.getElementById("chatCount").textContent=totalMessages}
-function saveHistory(){localStorage.setItem("hassanHistory",JSON.stringify(historyData))}
-function addMessage(text,type){const chat=document.getElementById("messages"),el=document.createElement("div");el.className="message "+type;el.textContent=text;chat.appendChild(el);totalMessages++;updateCount();chat.scrollTop=chat.scrollHeight;return el}
-async function send(){const input=document.getElementById("question"),q=input.value.trim(),btn=document.getElementById("sendBtn"),chat=document.getElementById("messages");if(!q||btn.disabled)return;document.getElementById("welcome")?.remove();addMessage(q,"user");input.value="";btn.disabled=true;const b=document.createElement("div");b.className="message bot";b.textContent="⚡ HASSAN AI IS THINKING...";chat.appendChild(b);chat.scrollTop=chat.scrollHeight;try{const response=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});const data=await response.json();if(!response.ok)throw new Error(data.error||"API error");const reply=data.reply||"Koi jawab nahi mila.";b.textContent=reply;const speak=document.createElement("button");speak.className="voice-btn";speak.textContent="🔊 Listen";speak.onclick=()=>speakReply(reply);b.appendChild(speak);historyData.unshift({q,a:reply});historyData=historyData.slice(0,50);saveHistory();if(document.getElementById("autoSpeak").checked)speakReply(reply)}catch(e){b.textContent="ERROR: "+e.message}finally{btn.disabled=false;input.focus();chat.scrollTop=chat.scrollHeight}}
-function renderHistory(){const list=document.getElementById("historyList");list.innerHTML="";if(!historyData.length){list.textContent="No saved conversations yet.";return}historyData.forEach(item=>{const el=document.createElement("div");el.className="history-item";const title=document.createElement("b");title.textContent=item.q;const preview=document.createElement("p");preview.className="muted";preview.textContent=(item.a||"").slice(0,120);el.append(title,preview);el.onclick=()=>{showPage("chat");const chat=document.getElementById("messages");chat.innerHTML="";addMessage(item.q,"user");addMessage(item.a,"bot")};list.appendChild(el)})}
-function clearHistory(){if(confirm("Delete all saved chat history?")){historyData=[];saveHistory();renderHistory()}}
-function startVoice(){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){alert("Voice input is not supported. Try Chrome.");return}const recognition=new Recognition();recognition.lang="ur-PK";recognition.interimResults=false;recognition.onstart=()=>{document.getElementById("micStatus").textContent="Listening..."};recognition.onresult=e=>{document.getElementById("question").value=e.results[0][0].transcript;document.getElementById("micStatus").textContent="Speech converted to text."};recognition.onerror=e=>{document.getElementById("micStatus").textContent="Microphone error: "+e.error};recognition.start()}
-function loadVoices(){if(!("speechSynthesis"in window))return;availableVoices=speechSynthesis.getVoices();const select=document.getElementById("voiceSelect");select.innerHTML="";availableVoices.forEach((v,i)=>{const option=document.createElement("option");option.value=i;option.textContent=v.name+" ("+v.lang+")";select.appendChild(option)});if(!availableVoices.length){const option=document.createElement("option");option.textContent="No voices found on device";select.appendChild(option)}}
-if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-function speakReply(text){if(!("speechSynthesis"in window)){alert("Voice output not supported.");return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text),selected=availableVoices[document.getElementById("voiceSelect").value];if(selected)utterance.voice=selected;utterance.rate=Number(document.getElementById("voiceRate").value);utterance.pitch=Number(document.getElementById("voicePitch").value);utterance.lang=selected?.lang||"ur-PK";speechSynthesis.speak(utterance)}
-function testVoice(){speakReply("Hello! I am HASSAN AI. How can I help you today?")}function stopVoice(){if("speechSynthesis"in window)speechSynthesis.cancel()}
-function changeTheme(){const value=document.getElementById("themeSelect").value;if(value==="blue"){document.documentElement.style.setProperty("--blue","#00aaff");document.documentElement.style.setProperty("--purple","#315dff");document.documentElement.style.setProperty("--pink","#00dfff")}else if(value==="purple"){document.documentElement.style.setProperty("--blue","#bd7aff");document.documentElement.style.setProperty("--purple","#8d35ff");document.documentElement.style.setProperty("--pink","#f03cff")}else{document.documentElement.style.setProperty("--blue","#00eaff");document.documentElement.style.setProperty("--purple","#a000ff");document.documentElement.style.setProperty("--pink","#ff00c8")}}
-
-/* VIDEO STUDIO: local browser editing and WebM export */
-let selectedVideos=[],selectedMusic=null,exportRecorder=null,exportStream=null,exporting=false,exportUrl=null;
-const videoInput=document.getElementById("videoFiles"),preview=document.getElementById("videoPreview"),statusBox=document.getElementById("videoStatus"),musicInput=document.getElementById("musicFile");
-function setVideoStatus(msg){statusBox.textContent=msg}
-videoInput.addEventListener("change",()=>{selectedVideos=Array.from(videoInput.files||[]);document.getElementById("videoFileList").textContent=selectedVideos.length?selectedVideos.map((f,i)=>(i+1)+". "+f.name+" ("+(f.size/1024/1024).toFixed(1)+" MB)").join("\n"):"No clips selected.";if(selectedVideos.length)previewFirst();setVideoStatus(selectedVideos.length+" clip(s) ready.")});
-musicInput.addEventListener("change",()=>{selectedMusic=musicInput.files?.[0]||null;setVideoStatus(selectedMusic?"Music selected: "+selectedMusic.name:"Music removed.")});
-document.getElementById("musicVolume").addEventListener("input",e=>document.getElementById("musicVolumeLabel").textContent=Math.round(Number(e.target.value)*100)+"%");
-function previewFirst(){if(!selectedVideos.length){setVideoStatus("Please select at least one video first.");return}preview.src=URL.createObjectURL(selectedVideos[0]);preview.load();preview.play().catch(()=>{});setVideoStatus("Previewing first selected clip.")}
-function clearVideoFiles(){if(exporting){setVideoStatus("Stop the current export before clearing clips.");return}selectedVideos=[];videoInput.value="";preview.pause();preview.removeAttribute("src");preview.load();document.getElementById("videoFileList").textContent="No clips selected.";setVideoStatus("Clips cleared.")}
-function stopExport(){if(exporting){stopRequested=true;setVideoStatus("Stopping export after the current frame...")}else setVideoStatus("No export is running.")}
-function waitEvent(target,event){return new Promise((resolve,reject)=>{const ok=()=>{cleanup();resolve()},bad=()=>{cleanup();reject(new Error("Could not load selected media."))},cleanup=()=>{target.removeEventListener(event,ok);target.removeEventListener("error",bad)};target.addEventListener(event,ok,{once:true});target.addEventListener("error",bad,{once:true})})}
-function canvasFilterValue(){const val=document.getElementById("videoFilter").value;return val==="none"?"none":val}
-async function exportEditedVideo(){
- if(exporting)return;if(!selectedVideos.length){setVideoStatus("Please select one or more video clips first.");return}
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){setVideoStatus("Your browser does not support video export. Try the latest Chrome browser.");return}
- const start=Math.max(0,Number(document.getElementById("trimStart").value)||0),end=Math.max(0,Number(document.getElementById("trimEnd").value)||0),speed=Math.max(.25,Number(document.getElementById("videoSpeed").value)||1);
- if(end>0&&end<=start){setVideoStatus("Trim end must be greater than trim start.");return}
- const canvas=document.createElement("canvas");canvas.width=1280;canvas.height=720;const ctx=canvas.getContext("2d");const canvasStream=canvas.captureStream(30);
- let audioCtx=null,musicEl=null,musicUrl=null,videoEl=document.createElement("video"),videoStream=null,raf=0,stopRequested=false;
- videoEl.playsInline=true;videoEl.muted=false;videoEl.preload="auto";
- try{
-  exporting=true;stopRequested=false;document.getElementById("exportVideoBtn").disabled=true;document.getElementById("downloadVideo").style.display="none";setVideoStatus("Preparing editor... Do not close this page.");
-  audioCtx=new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();
-  const mixDest=audioCtx.createMediaStreamDestination();
-  const videoAudio=audioCtx.createMediaElementSource(videoEl);videoAudio.connect(mixDest);
-  if(selectedMusic){musicUrl=URL.createObjectURL(selectedMusic);musicEl=new Audio(musicUrl);musicEl.loop=true;musicEl.volume=1;const musicSource=audioCtx.createMediaElementSource(musicEl);const gain=audioCtx.createGain();gain.gain.value=Number(document.getElementById("musicVolume").value);musicSource.connect(gain).connect(mixDest);await musicEl.play().catch(()=>{});}
-  mixDest.stream.getAudioTracks().forEach(t=>canvasStream.addTrack(t));
-  const mimeTypes=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
-  const mime=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t))||"";
-  const chunks=[];exportRecorder=new MediaRecorder(canvasStream,mime?{mimeType:mime}:undefined);
-  exportRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  const finished=new Promise(resolve=>{exportRecorder.onstop=resolve});
-  exportRecorder.onerror=e=>{setVideoStatus("Recorder error: "+(e.error?.message||"unknown error"))};
-  const draw=()=>{if(!exporting)return;ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);if(videoEl.readyState>=2){ctx.save();ctx.filter=canvasFilterValue();const vw=videoEl.videoWidth||16,vh=videoEl.videoHeight||9,scale=Math.min(canvas.width/vw,canvas.height/vh),w=vw*scale,h=vh*scale;ctx.drawImage(videoEl,(canvas.width-w)/2,(canvas.height-h)/2,w,h);ctx.restore();const text=document.getElementById("overlayText").value.trim();if(text){const pos=document.getElementById("textPosition").value;ctx.font="bold 42px Arial";ctx.textAlign="center";ctx.lineWidth=5;ctx.strokeStyle="rgba(0,0,0,.85)";ctx.fillStyle="#fff";const y=pos==="top"?65:pos==="center"?canvas.height/2:canvas.height-55;ctx.strokeText(text,canvas.width/2,y,canvas.width-60);ctx.fillText(text,canvas.width/2,y,canvas.width-60)}}raf=requestAnimationFrame(draw)};
-  draw();exportRecorder.start(1000);let completed=0;
-  for(let i=0;i<selectedVideos.length;i++){
-   if(stopRequested||!exporting)break;
-   const file=selectedVideos[i];setVideoStatus("Editing clip "+(i+1)+" of "+selectedVideos.length+": "+file.name);
-   videoEl.pause();videoEl.src=URL.createObjectURL(file);await waitEvent(videoEl,"loadedmetadata");const clipEnd=end>0?Math.min(end,videoEl.duration):videoEl.duration;if(start>=clipEnd)throw new Error("Trim start is beyond the end of "+file.name);
-   videoEl.currentTime=start;await waitEvent(videoEl,"seeked");videoEl.playbackRate=speed;await videoEl.play();
-   await new Promise((resolve,reject)=>{const tick=()=>{if(stopRequested||!exporting){videoEl.pause();resolve();return}if(videoEl.currentTime>=clipEnd||videoEl.ended){videoEl.pause();resolve();return}setVideoStatus("Exporting clip "+(i+1)+"/"+selectedVideos.length+" • "+Math.floor(videoEl.currentTime-start)+"s");requestAnimationFrame(tick)};videoEl.addEventListener("error",()=>reject(new Error("Video playback failed.")),{once:true});tick()});
-   completed++;if(videoEl.src.startsWith("blob:"))URL.revokeObjectURL(videoEl.src);
-  }
-  videoEl.pause();if(musicEl)musicEl.pause();exporting=false;if(exportRecorder.state!=="inactive")exportRecorder.stop();await finished;cancelAnimationFrame(raf);
-  if(audioCtx)await audioCtx.close().catch(()=>{});canvasStream.getTracks().forEach(t=>t.stop());if(musicUrl)URL.revokeObjectURL(musicUrl);
-  if(!chunks.length)throw new Error("No video data was recorded. Please try a shorter clip.");
-  const blob=new Blob(chunks,{type:exportRecorder.mimeType||"video/webm"});if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const link=document.getElementById("downloadVideo");link.href=exportUrl;link.download="hassan-ai-edited.webm";link.style.display="inline-block";setVideoStatus("Export complete! "+completed+" clip(s) processed. Tap Download edited video.");
- }catch(err){exporting=false;cancelAnimationFrame(raf);try{if(exportRecorder&&exportRecorder.state!=="inactive")exportRecorder.stop()}catch(e){}try{if(audioCtx)await audioCtx.close()}catch(e){}if(musicUrl)URL.revokeObjectURL(musicUrl);setVideoStatus("Export failed: "+(err.message||err)+"\nTry shorter/smaller videos and use Chrome.")}
- finally{exporting=false;document.getElementById("exportVideoBtn").disabled=false}
-}
-</script><section class="owner-card" id="owner-profile">
-
-  <div class="owner-avatar">HA</div>
-
-  <h2>HASSAN AMEER</h2>
-
-  <div class="owner-role">
-    FOUNDER & CREATOR OF HASSAN AI
-  </div>
-
-  <p>
-    Assalam-o-Alaikum! I am Hassan Ameer,
-    the creator of HASSAN AI. My mission is
-    to make technology and Artificial Intelligence
-    easier and more accessible for everyone.
-    I want to create useful tools that help people
-    today and become valuable in the future.
-  </p>
-
-  <h3>My Skills & Interests</h3>
-
-  <div class="owner-skills">
-    <span>Artificial Intelligence</span>
-    <span>Web Development</span>
-    <span>Technology</span>
-    <span>Digital Innovation</span>
-    <span>AI Tools</span>
-    <span>Video Creation</span>
-    <span>Creative Ideas</span>
-    <span>Future Technology</span>
-  </div>
-
-  <h3>My Mission</h3>
-
-  <p>
-    Making technology simple, useful and
-    accessible for everyone.
-  </p>
-
-  <a class="owner-instagram"
-     href="https://www.instagram.com/hassan_shah_6/"
-     target="_blank">
-     Instagram @hassan_shah_6
-  </a>
-
-</section>
-</body>
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#050511">  
+<title>HASSAN AI — Future Intelligence</title>  
+<style>  
+:root{--bg:#050511;--panel:#0d1020;--panel2:#12172b;--line:#26314d;--cyan:#00eaff;--purple:#a855f7;--pink:#ff3cac;--text:#f4f7ff;--muted:#9aa7c2;--green:#35e6a4}  
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#142044 0,transparent 38%),radial-gradient(ellipse at 90% 30%,#24103c 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:250px;flex-shrink:0;background:#080b17eF;border-right:1px solid var(--line);padding:20px 14px;position:fixed;inset:0 auto 0 0;z-index:20;overflow:auto;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:11px;padding:8px 9px 22px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#050511;font-weight:1000;box-shadow:0 0 25px #00eaff55}.brand strong{font-size:17px;letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}.navlabel{font-size:10px;color:#66738f;letter-spacing:2px;padding:14px 12px 7px}.nav button{width:100%;border:1px solid transparent;background:none;color:#aeb9d1;text-align:left;padding:11px 12px;border-radius:11px;margin:2px 0;display:flex;align-items:center;gap:11px}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#10263a,#17112b);border-color:#24506a;color:white}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:20px;text-align:center;color:var(--cyan)}.sidefoot{margin:24px 8px 5px;padding:13px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:11px;line-height:1.6}.main{margin-left:250px;width:calc(100% - 250px);min-width:0}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #26314d99;background:#080b17a8;backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}.topbar .status{color:var(--green);font-size:11px}.topbar .status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 9px var(--green)}.mobilemenu{display:none}.content{max-width:1250px;margin:auto;padding:28px}.page{display:none}.page.active{display:block}.hero{padding:30px;border:1px solid #29435e;border-radius:22px;background:linear-gradient(120deg,#101e35dd,#180e2cdd);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #00eaff44;border-radius:50%;right:-70px;top:-120px;box-shadow:0 0 0 25px #00eaff08,0 0 0 55px #a855f708}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(28px,5vw,48px);margin:12px 0;background:linear-gradient(90deg,#fff,var(--cyan),#c99aff);-webkit-background-clip:text;color:transparent}.hero p{color:#b6c4dc;max-width:650px;line-height:1.7}.btn{border:0;border-radius:11px;padding:11px 16px;color:#06101a;font-weight:800;background:linear-gradient(100deg,var(--cyan),#83a8ff);box-shadow:0 5px 20px #00eaff22}.btn.secondary{background:#18233c;color:#dceaff;border:1px solid #344766;box-shadow:none}.btn.purple{background:linear-gradient(100deg,#a855f7,#ff3cac);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.stat,.panel,.toolcard,.owner-card{background:linear-gradient(145deg,#10172a,#0a0d19);border:1px solid var(--line);border-radius:16px}.stat{padding:16px}.stat b{display:block;font-size:23px;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted)}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:25px 0 13px}.sectionhead h2{font-size:20px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.toolcard{padding:16px;transition:.2s;cursor:pointer}.toolcard:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 28px #00eaff12}.toolicon{font-size:22px}.toolcard h3{font-size:14px;margin:9px 0 5px}.toolcard p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.panel{padding:19px;margin:15px 0}.field{display:block;margin:12px 0}.field label{display:block;font-size:12px;color:#bdc9df;margin-bottom:7px}.field input,.field textarea,.field select,.search{width:100%;border:1px solid #34415f;background:#080d1b;color:white;border-radius:10px;padding:12px;outline:none}.field textarea{min-height:130px;resize:vertical;line-height:1.5}.field input:focus,.field textarea:focus,.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00eaff12}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.output{white-space:pre-wrap;line-height:1.7;color:#e2eaff;background:#070b16;border:1px solid #263653;border-radius:12px;padding:15px;min-height:90px;overflow-wrap:anywhere}.tooltop{display:flex;gap:12px;align-items:center}.tooltop .toolicon{font-size:28px}.chatbox{height:min(55vh,560px);overflow:auto;padding:15px;background:#080c18;border:1px solid var(--line);border-radius:14px}.msg{max-width:88%;padding:12px 14px;border-radius:14px;margin:10px 0;white-space:pre-wrap;line-height:1.55;font-size:13px}.msg.user{margin-left:auto;background:#174c76}.msg.bot{background:#171c2c;border:1px solid #293550}.chatinput{display:flex;gap:9px;margin-top:12px}.chatinput textarea{flex:1;min-width:0;min-height:48px;max-height:120px;background:#080d1b;border:1px solid #34415f;color:white;border-radius:12px;padding:12px}.owner-card{padding:25px;max-width:800px;background:linear-gradient(145deg,#111a31,#130d24);border-color:#00dfff88;box-shadow:0 0 35px #00dfff12}.avatar{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-weight:1000;font-size:27px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#06101a;box-shadow:0 0 25px #00eaff44}.owner-card h2{color:var(--cyan);margin:15px 0 4px}.role{color:#c69aff;font-size:11px;letter-spacing:2px}.owner-card p{color:#c0cbe0;line-height:1.8}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{padding:8px 11px;border:1px solid #00eaff66;border-radius:30px;color:var(--cyan);font-size:11px;background:#0a1a2a}.instagram{display:inline-block;padding:11px 16px;border-radius:10px;background:linear-gradient(45deg,#ff8a00,#e1306c,#833ab4);color:white;text-decoration:none;font-weight:700}.reel-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px}.reel-preview{background:#02040a;border:1px solid #30405d;border-radius:16px;padding:12px;display:grid;place-items:center}.reel-preview canvas{width:min(100%,300px);aspect-ratio:9/16;background:#090d1c;border-radius:10px}.small{font-size:11px;color:var(--muted);line-height:1.6}.historyitem{padding:12px;border-bottom:1px solid var(--line);font-size:12px;cursor:pointer}.historyitem:hover{background:#151d30}.toast{position:fixed;bottom:20px;right:20px;background:#12253a;border:1px solid var(--cyan);padding:12px 16px;border-radius:12px;z-index:99;display:none}.loading{display:inline-block;width:13px;height:13px;border:2px solid #ffffff44;border-top-color:var(--cyan);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.mobilebar{display:none}  
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.mobilemenu{display:inline-block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reel-layout{grid-template-columns:1fr}.topbar{padding:0 16px}.content{padding:17px}.stats{grid-template-columns:repeat(2,1fr)}}  
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.toolcard{padding:12px}.toolcard h3{font-size:12px}.hero{padding:21px}.hero p{font-size:13px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:19px}.content{padding:13px}.topbar{height:58px}}  
+</style>  
+</head>  
+<body>  
+<div class="app">  
+<aside class="sidebar" id="sidebar">  
+ <div class="brand"><div class="logo">HA</div><div><strong>HASSAN AI</strong><small>FUTURE INTELLIGENCE</small></div></div>  
+ <div class="navlabel">WORKSPACE</div>  
+ <nav class="nav">  
+  <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>  
+  <button data-page="chat"><span class="ico">✦</span>AI Chat</button>  
+  <button data-page="tools"><span class="ico">⚡</span>100+ AI Tools</button>  
+  <button data-page="reel"><span class="ico">▶</span>AI Reel Maker</button>  
+  <button data-page="video"><span class="ico">▣</span>Video Studio</button>  
+  <button data-page="voice"><span class="ico">♫</span>Voice Studio</button>  
+  <button data-page="history"><span class="ico">◷</span>Chat History</button>  
+ </nav>  
+ <div class="navlabel">PERSONAL</div>  
+ <nav class="nav">  
+  <button data-page="owner"><span class="ico">♙</span>Owner Profile</button>  
+  <button data-page="settings"><span class="ico">⚙</span>Settings</button>  
+ </nav>  
+ <div class="sidefoot">Built with curiosity and technology.<br><b style="color:var(--cyan)">HASSAN AI</b> · Version 5.0</div>  
+</aside>  
+<main class="main">  
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn secondary mobilemenu" id="menuBtn">☰</button><b id="pageTitle">Dashboard</b></div><div class="status">AI SYSTEM ONLINE</div></header>  
+ <div class="content">  
+  <section class="page active" id="page-home">  
+   <div class="hero"><div class="eyebrow">WELCOME TO THE FUTURE</div><h1>HASSAN AI</h1><p>Your all-in-one AI workspace. Chat, write, learn, plan, create content and explore 100+ AI-powered prompt tools in one place.</p><div class="actions"><button class="btn" onclick="showPage('chat')">Start AI Chat ✦</button><button class="btn secondary" onclick="showPage('tools')">Explore 100+ Tools</button></div></div>  
+   <div class="stats"><div class="stat"><b>100+</b><span>AI Prompt Tools</span></div><div class="stat"><b>1</b><span>AI Workspace</span></div><div class="stat"><b>9:16</b><span>Reel Creator</span></div><div class="stat"><b>24/7</b><span>Ready to use</span></div></div>  
+   <div class="sectionhead"><h2>Quick Access</h2><span class="muted">Choose a workspace</span></div>  
+   <div class="grid">  
+    <div class="toolcard" onclick="showPage('chat')"><div class="toolicon">✦</div><h3>AI Chat</h3><p>Ask questions and get help with Gemini AI.</p></div>  
+    <div class="toolcard" onclick="showPage('tools')"><div class="toolicon">⚡</div><h3>100+ AI Tools</h3><p>Writing, study, business, coding and more.</p></div>  
+    <div class="toolcard" onclick="showPage('reel')"><div class="toolicon">🎬</div><h3>AI Reel Maker</h3><p>Create a storyboard and animated text reel.</p></div>  
+    <div class="toolcard" onclick="showPage('owner')"><div class="toolicon">♙</div><h3>Owner Profile</h3><p>Meet the creator of HASSAN AI.</p></div>  
+   </div>  
+  </section>  
+  <section class="page" id="page-chat">  
+   <div class="sectionhead"><h2>✦ AI Chat</h2><span class="muted">Powered by your Netlify function</span></div>  
+   <div class="chatbox" id="chatbox"><div class="msg bot">Assalam-o-Alaikum! I am HASSAN AI. Ask me anything — I can help with learning, writing, coding, ideas and more.</div></div>  
+   <div class="chatinput"><textarea id="chatInput" placeholder="Message HASSAN AI..."></textarea><button class="btn" id="sendChat">Send ➤</button></div>  
+   <p class="small">Do not enter passwords, API keys or sensitive personal information.</p>  
+  </section>  
+  <section class="page" id="page-tools">  
+   <div class="sectionhead"><div><h2>⚡ AI Tool Library</h2><div class="small">100+ task-specific assistants using your connected Gemini AI.</div></div></div>  
+   <input class="search" id="toolSearch" placeholder="Search tools e.g. resume, captions, code...">  
+   <div class="sectionhead"><h2 id="toolCount">All tools</h2><span class="muted">Tap any tool to open</span></div>  
+   <div class="grid" id="toolGrid"></div>  
+  </section>  
+  <section class="page" id="page-toolrun">  
+   <button class="btn secondary" onclick="showPage('tools')">← All Tools</button>  
+   <div class="panel"><div class="tooltop"><div class="toolicon" id="runIcon">⚡</div><div><h2 id="runTitle" style="margin:0">AI Tool</h2><div class="small" id="runDesc"></div></div></div>  
+    <div class="field"><label>Enter your text or request</label><textarea id="toolInput" placeholder="Type what you need..."></textarea></div>  
+    <div class="actions"><button class="btn" id="runToolBtn">Generate with AI ✦</button><button class="btn secondary" id="clearTool">Clear</button></div>  
+    <div class="sectionhead"><h3>Result</h3><button class="btn secondary" id="copyTool">Copy result</button></div><div class="output" id="toolOutput">Your result will appear here.</div>  
+   </div>  
+  </section>  
+  <section class="page" id="page-reel">  
+   <div class="sectionhead"><div><h2>🎬 AI Reel Maker</h2><div class="small">Generate a script/storyboard with AI, then create an animated vertical graphic reel.</div></div></div>  
+   <div class="reel-layout">  
+    <div class="panel">  
+     <div class="field"><label>Reel topic</label><textarea id="reelTopic" placeholder="Example: 5 habits that can change your life..."></textarea></div>  
+     <div class="field"><label>Style</label><select id="reelStyle"><option>Neon cyber</option><option>Minimal clean</option><option>Motivational</option><option>Educational</option><option>Business</option></select></div>  
+     <div class="field"><label>Duration</label><select id="reelDuration"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option></select></div>  
+     <div class="actions"><button class="btn" id="makeScript">1. Generate Reel Script</button><button class="btn secondary" id="previewReel">2. Preview Animation</button><button class="btn purple" id="exportReel">3. Export WebM</button></div>  
+     <div class="field"><label>AI-generated script / scenes (you can edit)</label><textarea id="reelScript" style="min-height:190px" placeholder="Generate script first, or write your scenes here. One scene per line."></textarea></div>  
+     <div class="field"><label>Optional background music (audio file)</label><input type="file" id="reelMusic" accept="audio/*"></div>  
+     <p class="small">This makes animated text/graphic reels, not photorealistic AI footage. Export is WebM; browser support varies. Background music can be included. AI script uses your existing Gemini connection.</p>  
+    </div>  
+    <div class="reel-preview"><canvas id="reelCanvas" width="540" height="960"></canvas><div class="small">9:16 vertical preview</div></div>  
+   </div>  
+  </section>  
+  <section class="page" id="page-video">  
+   <div class="sectionhead"><h2>▣ Video Studio</h2></div>  
+   <div class="panel">  
+    <p class="muted">Simple browser-based video preview and basic controls. Full professional editing features vary by phone/browser.</p>  
+    <div class="field"><label>Choose a video</label><input type="file" id="videoFile" accept="video/*"></div>  
+    <video id="videoPreview" controls playsinline style="width:100%;max-height:380px;background:#000;border-radius:12px"></video>  
+    <div class="field"><label>Playback speed</label><select id="videoSpeed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></div>  
+    <div class="field"><label>Visual filter</label><select id="videoFilter"><option value="none">Original</option><option value="grayscale(1)">Black & White</option><option value="sepia(1)">Sepia</option><option value="contrast(1.4) saturate(1.3)">High Contrast</option></select></div>  
+    <div class="actions"><button class="btn secondary" id="videoPlay">Play / Pause</button><button class="btn secondary" id="videoReset">Reset</button></div>  
+    <p class="small">This section provides local preview and playback controls only; it does not claim full timeline editing or MP4 rendering.</p>  
+   </div>  
+  </section>  
+  <section class="page" id="page-voice">  
+   <div class="sectionhead"><h2>♫ Voice Studio</h2></div>  
+   <div class="panel">  
+    <div class="field"><label>Text to speak</label><textarea id="voiceText" placeholder="Write something to hear it spoken..."></textarea></div>  
+    <div class="field"><label>Available device voice</label><select id="voiceSelect"></select></div>  
+    <div class="field"><label>Speed</label><input id="voiceRate" type="range" min="0.6" max="1.5" step="0.1" value="1"></div>  
+    <div class="actions"><button class="btn" id="speakBtn">Speak ▶</button><button class="btn secondary" id="stopSpeak">Stop ■</button></div>  
+    <p class="small">Uses your browser/device text-to-speech voices. Available languages depend on your phone.</p>  
+   </div>  
+  </section>  
+  <section class="page" id="page-history"><div class="sectionhead"><h2>◷ Chat History</h2><button class="btn secondary" id="clearHistory">Clear History</button></div><div class="panel" id="historyList"><p class="muted">Your recent AI requests will appear here.</p></div></section>  
+  <section class="page" id="page-owner">  
+   <div class="sectionhead"><h2>♙ Owner Profile</h2></div>  
+   <div class="owner-card"><div class="avatar">HA</div><h2>HASSAN AMEER</h2><div class="role">FOUNDER & CREATOR OF HASSAN AI</div>  
+    <p>Assalam-o-Alaikum! I am Hassan Ameer, the creator of HASSAN AI. My mission is to make technology and Artificial Intelligence easier and more accessible for everyone. I want to create useful tools that help people today and become valuable in the future.</p>  
+    <h3>Skills & Interests</h3><div class="chips"><span>Artificial Intelligence</span><span>Web Development</span><span>Technology</span><span>Digital Innovation</span><span>AI Tools</span><span>Video & Content Creation</span><span>Creative Ideas</span><span>Future Technology</span></div>  
+    <h3>My Mission</h3><p>Making technology simple, useful and accessible for everyone.</p>  
+    <a class="instagram" href="https://www.instagram.com/hassan_shah_6/" target="_blank" rel="noopener">Instagram @hassan_shah_6 ↗</a>  
+    <p class="small">Profile information supplied for this website. Skill tags describe interests/focus areas, not verified qualifications.</p>  
+   </div>  
+  </section>  
+  <section class="page" id="page-settings"><div class="sectionhead"><h2>⚙ Settings</h2></div><div class="panel"><h3>AI Connection</h3><p class="muted">HASSAN AI calls your existing Netlify function at <code>/.netlify/functions/chat</code>. Keep your Gemini API key in Netlify environment variables only — never put it in this HTML.</p><div class="field"><label>Connection test prompt</label><input id="testPrompt" value="Reply with: HASSAN AI connection is working."></div><button class="btn" id="testConnection">Test AI Connection</button><div class="output" id="testOutput" style="margin-top:12px">Not tested yet.</div></div><div class="panel"><h3>Privacy</h3><p class="small">Chat history is stored only in this browser's local storage. Do not use this site to submit passwords, financial details, private keys or sensitive personal data.</p></div></section>  
+ </div>  
+</main>  
+</div>  
+<div class="toast" id="toast"></div>  
+<script>  
+const ENDPOINT='/.netlify/functions/chat';  
+const $=id=>document.getElementById(id);  
+let currentTool=null, historyItems=JSON.parse(localStorage.getItem('hassan_history')||'[]');  
+const toolGroups={  
+"Writing & Content":[  
+["✍️","Blog Post Writer","Create a well-structured blog post."],["📰","Article Writer","Write an informative article."],["📱","Social Media Caption","Create engaging social captions."],["#️⃣","Hashtag Generator","Generate relevant hashtags."],["📧","Email Writer","Draft a clear professional email."],["💬","Message Rewriter","Rewrite a message in the requested tone."],["📝","Grammar Fixer","Correct grammar and improve clarity."],["✨","Paraphraser","Paraphrase while preserving meaning."],["📖","Story Writer","Write an original story."],["🎭","Poem Writer","Write a poem in the requested style."],["🎬","YouTube Script","Create a video script with hook and CTA."],["🎞️","Shorts Script","Write a short vertical-video script."],["🧵","Thread Creator","Turn an idea into a social thread."],["🛍️","Product Description","Write persuasive product copy."],["📣","Ad Copy Writer","Create advertising copy."],["🏷️","Slogan Generator","Generate memorable slogans."],["🧠","Content Ideas","Generate fresh content ideas."],["📅","Content Calendar","Build a practical content calendar."],["🔍","SEO Title Generator","Create SEO-friendly titles."],["📄","Meta Description","Write concise meta descriptions."]],  
+"Study & Learning":[  
+["🎓","Explain a Topic","Explain a topic simply with examples."],["🧒","Explain Like I'm 10","Explain in very simple language."],["📚","Study Notes","Turn a topic into organized notes."],["🃏","Flashcard Maker","Create question-answer flashcards."],["❓","Quiz Generator","Create a quiz with answer key."],["🧪","Practice Questions","Create practice questions with solutions."],["🗓️","Study Planner","Build a study timetable."],["🧾","Chapter Summary","Summarize a chapter or text."],["🌐","Language Tutor","Teach and practice a language."],["🗣️","Speaking Practice","Create a speaking exercise."],["➗","Math Tutor","Explain a math problem step by step."],["🔬","Science Tutor","Explain a science concept."],["🏛️","History Tutor","Explain historical events."],["🧩","Critical Thinking","Create reasoning exercises."],["📑","Essay Helper","Plan and improve an essay."]],  
+"Business & Career":[  
+["💼","Business Plan","Create a practical business plan."],["🚀","Startup Ideas","Suggest startup ideas and validation steps."],["📊","SWOT Analysis","Prepare a SWOT analysis."],["🎯","Marketing Strategy","Build a marketing strategy."],["🤝","Sales Pitch","Write a persuasive sales pitch."],["👤","Customer Persona","Create a target customer profile."],["💡","Brand Name Ideas","Generate brand names."],["🎨","Brand Voice","Define a brand voice guide."],["📈","Market Research Plan","Create a market research plan."],["🧑‍💼","Resume Builder","Draft a professional resume."],["✉️","Cover Letter","Write a tailored cover letter."],["🎤","Interview Coach","Practice interview questions."],["🧭","Career Roadmap","Create a career development roadmap."],["🗒️","Meeting Summary","Summarize meeting notes and actions."],["📋","Project Planner","Break a project into tasks and milestones."]],  
+"Programming & Tech":[  
+["💻","Code Assistant","Write or explain code."],["🐞","Bug Fixer","Find likely bugs and propose fixes."],["🧱","HTML Builder","Generate semantic HTML."],["🎨","CSS Designer","Create responsive CSS."],["⚙️","JavaScript Helper","Write or explain JavaScript."],["🐍","Python Helper","Write or explain Python."],["🗃️","SQL Helper","Write and explain SQL queries."],["🔌","API Explainer","Explain API concepts and examples."],["🧰","Regex Builder","Create and explain a regular expression."],["🧪","Test Case Writer","Create software test cases."],["📐","System Design","Outline a system architecture."],["🔒","Security Checklist","Create a defensive security checklist."],["📱","App Idea Planner","Plan a mobile app concept."],["🖥️","Website Planner","Plan website pages and features."],["🧹","Code Refactor","Suggest cleaner code structure."]],  
+"Everyday & Productivity":[  
+["🗓️","Daily Planner","Build a realistic daily plan."],["⏱️","Time Manager","Prioritize tasks and time."],["✅","To-do Organizer","Turn tasks into an organized checklist."],["🧹","Declutter Plan","Create a simple decluttering plan."],["🍳","Recipe Ideas","Suggest recipes from available ingredients."],["🛒","Shopping List","Create a categorized shopping list."],["✈️","Trip Planner","Plan an itinerary from given details."],["🎁","Gift Ideas","Suggest thoughtful gift ideas."],["💬","Conversation Starter","Suggest friendly conversation starters."],["🧘","Mindfulness Exercise","Offer a simple grounding or mindfulness exercise."],["📦","Decision Helper","Compare options using clear criteria."],["🧾","Budget Template","Create a general personal budget template."],["📨","Complaint Letter","Draft a polite complaint letter."],["🙏","Thank You Note","Write a sincere thank-you note."],["🎉","Event Planner","Plan an event with a checklist."]],  
+"Creative & Design":[  
+["🖼️","Image Prompt Writer","Write a detailed prompt for an image generator."],["🎨","Logo Concept","Create written logo concepts and directions."],["🌈","Color Palette","Suggest a color palette and usage."],["🧩","UI/UX Ideas","Suggest interface improvements."],["🏷️","Product Names","Generate product names."],["🎭","Character Creator","Develop a fictional character."],["🌍","World Builder","Create a fictional world concept."],["🎵","Songwriting Helper","Help draft original song ideas and lyrics."],["🎙️","Podcast Planner","Plan a podcast episode."],["📸","Photo Caption","Write captions for a photo description."],["🎥","Storyboard Creator","Create a scene-by-scene storyboard."],["🪄","Creative Brief","Write a creative project brief."],["🧵","Design Feedback","Give constructive feedback on a design description."],["📚","Book Outline","Create a book outline."],["🎮","Game Concept","Develop a game concept and mechanics."]],  
+"Communication & Analysis":[  
+["🌍","Translator","Translate text and preserve tone."],["🧾","Text Summarizer","Summarize text into key points."],["⚖️","Pros & Cons","Compare advantages and disadvantages."],["🔎","Research Outline","Create a research plan and source checklist."],["📌","Key Point Extractor","Extract key points and action items."],["🧠","Brainstorm Partner","Brainstorm multiple approaches."],["🗣️","Tone Changer","Change text tone as requested."],["📣","Announcement Writer","Write a clear announcement."],["🧑‍🤝‍🧑","Feedback Helper","Turn rough feedback into constructive wording."],["📊","Data Explainer","Explain data supplied by the user."],["🧮","Formula Helper","Explain a spreadsheet formula."],["📃","Policy Draft","Draft a simple policy outline."],["🧭","Decision Matrix","Create a weighted decision matrix."],["📨","Reply Assistant","Draft a reply to a message."],["📝","Proofreader","Proofread text and list improvements."]]  
+};  
+let tools=[];  
+Object.entries(toolGroups).forEach(([group,arr])=>arr.forEach(([icon,name,desc])=>tools.push({group,icon,name,desc})));  
+function showToast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}  
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let page=$('page-'+name);if(page)page.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('pageTitle').textContent=({home:'Dashboard',chat:'AI Chat',tools:'100+ AI Tools',toolrun:'AI Tool',reel:'AI Reel Maker',video:'Video Studio',voice:'Voice Studio',history:'Chat History',owner:'Owner Profile',settings:'Settings'})[name]||name;$('sidebar').classList.remove('open');window.scrollTo(0,0)}  
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));  
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');  
+async function askAI(message){const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});let data;try{data=await r.json()}catch(e){throw new Error('Server returned an invalid response. Check Netlify function logs.')}if(!r.ok)throw new Error(data.error||data.reply||'AI request failed ('+r.status+')');return data.reply||data.text||data.output||JSON.stringify(data)}  
+function addHistory(prompt,reply){historyItems.unshift({prompt,reply,time:new Date().toLocaleString()});historyItems=historyItems.slice(0,40);localStorage.setItem('hassan_history',JSON.stringify(historyItems));renderHistory()}  
+function renderHistory(){$('historyList').innerHTML=historyItems.length?historyItems.map((h,i)=>`<div class="historyitem" onclick="openHistory(${i})"><b>${escapeHtml(h.prompt.slice(0,90))}</b><div class="small">${escapeHtml(h.time||'')}</div></div>`).join(''):'<p class="muted">Your recent AI requests will appear here.</p>'}  
+function openHistory(i){let h=historyItems[i];showPage('chat');$('chatbox').innerHTML=`<div class="msg user">${escapeHtml(h.prompt)}</div><div class="msg bot">${escapeHtml(h.reply)}</div>`}  
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}  
+async function sendChat(){let q=$('chatInput').value.trim();if(!q)return;let box=$('chatbox');box.insertAdjacentHTML('beforeend',`<div class="msg user">${escapeHtml(q)}</div><div class="msg bot" id="pending"><span class="loading"></span>Thinking...</div>`);$('chatInput').value='';box.scrollTop=box.scrollHeight;$('sendChat').disabled=true;try{let a=await askAI(q);$('pending').textContent=a;addHistory(q,a)}catch(e){$('pending').textContent='Error: '+e.message}finally{$('sendChat').disabled=false;box.scrollTop=box.scrollHeight}}  
+$('sendChat').onclick=sendChat;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});  
+function renderTools(filter=''){let list=tools.filter(t=>(t.name+' '+t.desc+' '+t.group).toLowerCase().includes(filter.toLowerCase()));$('toolCount').textContent=`${list.length} tools`;$('toolGrid').innerHTML=list.map((t)=>`<div class="toolcard" data-name="${escapeHtml(t.name)}"><div class="toolicon">${t.icon}</div><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.desc)}</p><p style="color:#00eaff;margin-top:10px">${escapeHtml(t.group)}</p></div>`).join('');$('toolGrid').querySelectorAll('.toolcard').forEach(card=>card.onclick=()=>openTool(card.dataset.name))}  
+function openTool(name){currentTool=tools.find(t=>t.name===name);if(!currentTool)return;$('runIcon').textContent=currentTool.icon;$('runTitle').textContent=currentTool.name;$('runDesc').textContent=currentTool.desc;$('toolInput').value='';$('toolOutput').textContent='Your result will appear here.';showPage('toolrun')}  
+$('toolSearch').addEventListener('input',e=>renderTools(e.target.value));  
+$('runToolBtn').onclick=async()=>{let input=$('toolInput').value.trim();if(!input){showToast('Please enter your request first.');return}let t=currentTool;$('runToolBtn').disabled=true;$('runToolBtn').innerHTML='<span class="loading"></span>Generating...';$('toolOutput').textContent='AI is working...';let prompt=`You are the ${t.name} assistant inside HASSAN AI. Task: ${t.desc}\nFollow the user's request carefully. Give a useful, clear, well-structured answer. Do not claim to have performed actions outside this chat.\n\nUser input:\n${input}`;try{let result=await askAI(prompt);$('toolOutput').textContent=result;addHistory(t.name+': '+input,result)}catch(e){$('toolOutput').textContent='Error: '+e.message}finally{$('runToolBtn').disabled=false;$('runToolBtn').textContent='Generate with AI ✦'}};  
+$('clearTool').onclick=()=>{$('toolInput').value='';$('toolOutput').textContent='Your result will appear here.'};  
+$('copyTool').onclick=()=>copyText($('toolOutput').textContent);  
+function copyText(s){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(()=>showToast('Copied!')).catch(()=>showToast('Copy not available on this browser.'));else showToast('Clipboard not available.')}  
+$('clearHistory').onclick=()=>{if(confirm('Clear all saved chat history from this browser?')){historyItems=[];localStorage.removeItem('hassan_history');renderHistory()}};  
+renderTools();renderHistory();  
+$('testConnection').onclick=async()=>{let out=$('testOutput');out.textContent='Testing connection...';try{out.textContent=await askAI($('testPrompt').value)}catch(e){out.textContent='Connection error: '+e.message}};  
+/* VIDEO PREVIEW */  
+$('videoFile').onchange=e=>{let f=e.target.files[0];if(f){$('videoPreview').src=URL.createObjectURL(f)}};  
+$('videoSpeed').onchange=e=>$('videoPreview').playbackRate=Number(e.target.value);  
+$('videoFilter').onchange=e=>$('videoPreview').style.filter=e.target.value;  
+$('videoPlay').onclick=()=>{let v=$('videoPreview');if(v.paused)v.play().catch(()=>{});else v.pause()};  
+$('videoReset').onclick=()=>{let v=$('videoPreview');v.pause();v.currentTime=0;v.playbackRate=1;v.style.filter='none';$('videoSpeed').value='1';$('videoFilter').value='none'};  
+/* VOICE STUDIO */  
+function loadVoices(){let vs=speechSynthesis.getVoices();$('voiceSelect').innerHTML=vs.map((v,i)=>`<option value="${i}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('')}  
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}  
+$('speakBtn').onclick=()=>{if(!('speechSynthesis'in window)){showToast('Text-to-speech is not supported in this browser.');return}let text=$('voiceText').value.trim();if(!text)return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);let vs=speechSynthesis.getVoices();u.voice=vs[Number($('voiceSelect').value)]||null;u.rate=Number($('voiceRate').value);speechSynthesis.speak(u)};  
+$('stopSpeak').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};  
+/* REEL MAKER: Gemini script + canvas animation */  
+const canvas=$('reelCanvas'),ctx=canvas.getContext('2d');let reelLines=[],animFrame=null,startedAt=0;  
+function drawReel(t=0){let w=canvas.width,h=canvas.height;let grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,'#07142b');grad.addColorStop(.55,'#21103c');grad.addColorStop(1,'#03050e');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);for(let i=0;i<24;i++){ctx.beginPath();ctx.arc((i*83+t*.015)%w,(i*137)%h,2+(i%3),0,Math.PI*2);ctx.fillStyle=i%2?'#00eaff55':'#c084fc55';ctx.fill()}let idx=reelLines.length?Math.min(reelLines.length-1,Math.floor(t/3500)):0;let line=reelLines[idx]||'YOUR NEXT BIG IDEA STARTS HERE';ctx.textAlign='center';ctx.fillStyle='#00eaff';ctx.font='bold 22px Arial';ctx.fillText('HASSAN AI  •  CREATE YOUR FUTURE',w/2,105);ctx.fillStyle='#ffffff';let words=line.split(/\s+/),lines=[],cur='';ctx.font='bold 43px Arial';for(let word of words){let test=cur?cur+' '+word:word;if(ctx.measureText(test).width>w-80){lines.push(cur);cur=word}else cur=test}if(cur)lines.push(cur);let startY=h/2-(lines.length*55)/2;lines.forEach((l,i)=>{ctx.shadowColor='#00eaff';ctx.shadowBlur=18;ctx.fillText(l,w/2,startY+i*58)});ctx.shadowBlur=0;ctx.fillStyle='#b8c5df';ctx.font='22px Arial';ctx.fillText(`SCENE ${idx+1} / ${Math.max(1,reelLines.length)}`,w/2,h-115);ctx.fillStyle='#00eaff';ctx.fillRect(45,h-75,w-90,5);ctx.fillStyle='#a855f7';ctx.fillRect(45,h-75,(w-90)*((t%Math.max(1,reelLines.length*3500))/(Math.max(1,reelLines.length*3500))),5);ctx.fillStyle='#ffffff';ctx.font='18px Arial';ctx.fillText('@HASSAN_AI',w/2,h-35)}  
+drawReel();  
+$('makeScript').onclick=async()=>{let topic=$('reelTopic').value.trim();if(!topic){showToast('Enter a reel topic first.');return}let b=$('makeScript');b.disabled=true;b.textContent='Generating...';try{let result=await askAI(`Create a vertical social media reel storyboard about: ${topic}. Style: ${$('reelStyle').value}. Duration: ${$('reelDuration').value} seconds. Return 5 to 8 short scenes, one scene per line, each with concise on-screen text. No numbering, no markdown, no intro.`);$('reelScript').value=result;reelLines=result.split('\n').map(s=>s.replace(/^\s*[-*0-9.)]+\s*/,'').trim()).filter(Boolean).slice(0,10);if(!reelLines.length)reelLines=[result.slice(0,100)];drawReel();addHistory('Reel script: '+topic,result)}catch(e){showToast('Error: '+e.message)}finally{b.disabled=false;b.textContent='1. Generate Reel Script'}};  
+function prepareLines(){reelLines=$('reelScript').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,10);if(!reelLines.length)reelLines=['Write your reel scenes in the script box'];drawReel()}  
+$('reelScript').addEventListener('input',prepareLines);  
+$('previewReel').onclick=()=>{prepareLines();if(animFrame)cancelAnimationFrame(animFrame);startedAt=performance.now();let duration=Math.max(15000,Number($('reelDuration').value)*1000);function loop(now){let elapsed=now-startedAt;drawReel(elapsed);if(elapsed<duration)animFrame=requestAnimationFrame(loop);else animFrame=null}animFrame=requestAnimationFrame(loop)};  
+$('exportReel').onclick=async()=>{prepareLines();if(!canvas.captureStream||!window.MediaRecorder){showToast('WebM recording is not supported in this browser.');return}let stream=canvas.captureStream(30),musicFile=$('reelMusic').files[0],audioCtx=null,audioEl=null;if(musicFile){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioEl=new Audio(URL.createObjectURL(musicFile));audioEl.loop=true;let src=audioCtx.createMediaElementSource(audioEl),dest=audioCtx.createMediaStreamDestination();src.connect(dest);dest.stream.getAudioTracks().forEach(track=>stream.addTrack(track));await audioCtx.resume();await audioEl.play()}catch(e){showToast('Music could not be added; exporting without music.')}}let chunks=[],mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm',rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){showToast('Recorder could not start on this browser.');return}rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='HASSAN_AI_Reel.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);stream.getTracks().forEach(t=>t.stop());if(audioEl){audioEl.pause();URL.revokeObjectURL(audioEl.src)}if(audioCtx)audioCtx.close();$('exportReel').disabled=false;$('exportReel').textContent='3. Export WebM';showToast('Reel export finished!')};$('exportReel').disabled=true;$('exportReel').textContent='Recording...';rec.start();let start=performance.now(),duration=Number($('reelDuration').value)*1000;function tick(now){let elapsed=now-start;drawReel(elapsed);if(elapsed<duration)requestAnimationFrame(tick);else rec.stop()}requestAnimationFrame(tick)};  
+</script>  
+</body>  
 </html>
