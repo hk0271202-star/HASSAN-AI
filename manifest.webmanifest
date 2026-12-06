@@ -1,0 +1,13 @@
+
+{
+  "id": "/",
+  "name": "HASSAN AI",
+  "short_name": "HASSAN AI",
+  "description": "HASSAN AI - Your personal AI workspace with chat and creative tools.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#03030b",
+  "theme_color": "#03030b"
+}
